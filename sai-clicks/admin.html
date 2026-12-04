@@ -7,76 +7,22 @@
   <title>Admin · Sai Clicks</title>
   <link rel="icon" href="/images/sai-clicks/icon-192.jpg">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root { color-scheme: dark; --bg: #0a0806; --card: #17120d; --line: #3a2f22; --ink: #f5ecdd; --muted: #b9aa92; --gold: #d4a54f; --red: #ff9b8a; }
-    * { box-sizing: border-box; margin: 0; }
-    [hidden] { display: none !important; }
-    body { font: 400 1rem/1.5 "Poppins", system-ui, sans-serif; color: var(--ink); background: var(--bg); }
-    h1, h2 { font-family: "Cormorant Garamond", serif; font-weight: 600; line-height: 1.15; }
-    h1 { font-size: 1.6rem; } h2 { font-size: 1.9rem; }
-    button, input { font: inherit; color: inherit; }
-    button, .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); text-decoration: none; cursor: pointer; }
-    button:hover, .btn:hover { border-color: var(--gold); }
-    button:disabled { opacity: .4; cursor: default; }
-    .main { border-color: var(--gold); background: var(--gold); color: #1a1208; font-weight: 600; }
-    .del { color: var(--red); }
-    :focus-visible { outline: 3px solid #f3d58e; outline-offset: 2px; }
-    input { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
-    .muted { color: var(--muted); font-size: .9rem; }
-    .err { color: var(--red); min-height: 1.5em; }
-    .box { width: min(400px, 100% - 32px); margin: 12vh auto 0; display: grid; gap: 14px; }
-    .box img { width: 88px; border-radius: 50%; }
-    header { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px max(16px, (100% - 1160px) / 2); background: var(--bg); border-bottom: 1px solid var(--line); }
-    header h1 { margin-right: auto; }
-    main { width: min(1160px, 100% - 32px); margin: 0 auto 80px; }
-    section { margin-top: 48px; }
-    .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
-    .photo { display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }
-    .photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #000; }
-    .photo div { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 8px; padding: 12px; }
-    .photo .row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0; }
-    .photo button { padding: 8px 4px; }
-    #pwForm { display: grid; gap: 12px; max-width: 400px; margin-top: 14px; }
-    dialog { margin: auto; width: min(380px, 100% - 32px); padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); }
-    dialog::backdrop { background: rgba(0, 0, 0, .7); }
-    dialog form { display: flex; justify-content: end; gap: 10px; margin-top: 20px; }
-    #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 10px; background: var(--ink); color: #1a1208; }
-    @media (max-width: 520px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .photo div { padding: 8px; } header h1 { font-size: 1.2rem; } header .btn, header button { padding: 8px 12px; font-size: .9rem; } }
-  </style>
+  <link rel="stylesheet" href="/photos-admin/admin.css">
 </head>
 <body>
-  <form class="box" id="login" hidden>
-    <img src="/images/sai-clicks/logo-round.jpg" alt="">
-    <h1>Sai Clicks admin</h1>
-    <label>Password <input type="password" id="pw" autocomplete="current-password" required></label>
-    <p class="err" id="loginErr" role="alert"></p>
-    <button class="main">Log in</button>
-  </form>
-
-  <div id="app" hidden>
-    <header>
-      <h1>Sai Clicks photos</h1>
-      <a class="btn" href="/sai-clicks" target="_blank" rel="noopener">View page</a>
-      <button type="button" id="logout">Log out</button>
-    </header>
-    <main>
-      <div id="sections"></div>
-      <section>
-        <h2>Change password</h2>
-        <form id="pwForm">
-          <label>Current password <input type="password" name="current" autocomplete="current-password" required></label>
-          <label>New password <small class="muted">(8 or more characters)</small> <input type="password" name="next" minlength="8" autocomplete="new-password" required></label>
-          <p class="err" id="pwErr" role="alert"></p>
-          <button class="main">Change password</button>
-        </form>
-      </section>
-    </main>
-  </div>
-
-  <input type="file" id="file" accept="image/*" hidden>
-  <dialog id="ask"><p>Delete this photo? This can't be undone.</p><form method="dialog"><button value="">Cancel</button><button class="del" value="yes">Delete</button></form></dialog>
-  <div id="toast" role="status" hidden></div>
-  <script src="/sai-clicks/admin.js"></script>
+  <script>
+    // `names` marks fixed places on the page: their photo can be changed, not deleted
+    window.SITE = {
+      api: 'sai', name: 'Sai Clicks', logo: '/images/sai-clicks/logo-round.jpg', page: '/sai-clicks',
+      sections: [
+        { id: 'portfolio', title: 'Portfolio', text: 'New photos go to the front.', captions: true },
+        { id: 'work', title: 'Streets, temples, products & more', text: 'New photos go to the front.', captions: true },
+        { id: 'hero', title: 'Top slideshow', text: 'The photos behind the logo.', names: ['Photo 1', 'Photo 2', 'Photo 3', 'Photo 4'] },
+        { id: 'service', title: 'Services', text: 'One photo for each service.', names: ['Fashion', 'Weddings & Events', 'Portraits'] },
+        { id: 'combo', title: 'Décor + photography', text: 'The photo beside the GK Signature décor.', names: ['Photo'] }
+      ]
+    };
+  </script>
+  <script src="/photos-admin/admin.js"></script>
 </body>
 </html>

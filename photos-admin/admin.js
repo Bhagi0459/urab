@@ -1,15 +1,40 @@
-// Sai Clicks admin: every photo on the page is added, changed, moved or deleted here.
+// Photo admin for one brand: its photos are added, changed, moved and deleted here.
+// The page that loads this sets window.SITE (see sai-clicks/admin.html).
 (() => {
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  // `names` marks fixed places on the page: their photo can be changed, not deleted
-  const SECTIONS = [
-    { id: 'portfolio', title: 'Portfolio', text: 'New photos go to the front.' },
-    { id: 'work', title: 'Streets, temples, products & more', text: 'New photos go to the front.' },
-    { id: 'hero', title: 'Top slideshow', text: 'The photos behind the logo.', names: ['Photo 1', 'Photo 2', 'Photo 3', 'Photo 4'] },
-    { id: 'service', title: 'Services', text: 'One photo for each service.', names: ['Fashion', 'Weddings & Events', 'Portraits'] },
-    { id: 'combo', title: 'Décor + photography', text: 'The photo beside the GK Signature décor.', names: ['Photo'] }
-  ];
+  document.body.insertAdjacentHTML('beforeend', `
+  <form class="box" id="login" hidden>
+    <img src="${SITE.logo}" alt="">
+    <h1>${SITE.name} admin</h1>
+    <label>Password <input type="password" id="pw" autocomplete="current-password" required></label>
+    <p class="err" id="loginErr" role="alert"></p>
+    <button class="main">Log in</button>
+  </form>
+
+  <div id="app" hidden>
+    <header>
+      <h1>${SITE.name} photos</h1>
+      <a class="btn" href="${SITE.page}" target="_blank" rel="noopener">View page</a>
+      <button type="button" id="logout">Log out</button>
+    </header>
+    <main>
+      <div id="sections"></div>
+      <section>
+        <h2>Change password</h2>
+        <form id="pwForm">
+          <label>Current password <input type="password" name="current" autocomplete="current-password" required></label>
+          <label>New password <small class="muted">(8 or more characters)</small> <input type="password" name="next" minlength="8" autocomplete="new-password" required></label>
+          <p class="err" id="pwErr" role="alert"></p>
+          <button class="main">Change password</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <input type="file" id="file" accept="image/*" hidden>
+  <dialog id="ask"><p>Delete this photo? This can't be undone.</p><form method="dialog"><button value="">Cancel</button><button class="del" value="yes">Delete</button></form></dialog>
+  <div id="toast" role="status" hidden></div>`);
   let photos = [];
 
   function say(text, stay) {
@@ -19,7 +44,7 @@
     if (!stay) say.t = setTimeout(() => { t.hidden = true; }, 3000);
   }
   async function api(method, path, body) {
-    const r = await fetch('/api/sai/' + path, { method, headers: { 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) });
+    const r = await fetch(`/api/${SITE.api}/${path}`, { method, headers: { 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) });
     const j = await r.json().catch(() => ({}));
     if (r.status === 401 && !['login', 'password'].includes(path)) { show(false); throw new Error('Please log in again'); }
     if (!r.ok) throw new Error(j.error || 'Something went wrong. Please try again.');
@@ -52,7 +77,7 @@
     const name = s.names ? s.names[i] : p.caption || `photo ${i + 1}`;
     return `<article class="photo" data-id="${esc(p.id)}"><img src="${esc(p.image)}" alt="${esc(p.alt || name)}" loading="lazy"><div>
       ${s.names ? `<b>${esc(name)}</b><button type="button" data-do="change" aria-label="Change photo: ${esc(name)}">Change photo</button>` : `
-      <input value="${esc(p.caption)}" maxlength="80" placeholder="Caption (optional)" aria-label="Caption for ${esc(name)}">
+      ${s.captions ? `<input value="${esc(p.caption)}" maxlength="80" placeholder="Caption (optional)" aria-label="Caption for ${esc(name)}">` : ''}
       <div class="row">
         <button type="button" data-do="-1" ${i ? '' : 'disabled'} aria-label="Move ${esc(name)} earlier">←</button>
         <button type="button" data-do="1" ${i < list.length - 1 ? '' : 'disabled'} aria-label="Move ${esc(name)} later">→</button>
@@ -61,7 +86,7 @@
       </div>`}</div></article>`;
   }
   function render() {
-    $('#sections').innerHTML = SECTIONS.map(s => {
+    $('#sections').innerHTML = SITE.sections.map(s => {
       const list = of(s.id);
       return `<section><div class="head"><div><h2>${esc(s.title)}</h2><p class="muted">${esc(s.text)}</p></div>
         ${s.names ? '' : `<button type="button" class="main" data-add="${s.id}">Add photos</button>`}</div>

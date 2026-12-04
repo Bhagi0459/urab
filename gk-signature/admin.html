@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin · GK Signature</title>
+  <link rel="icon" href="/images/gk-signature-logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/photos-admin/admin.css">
+</head>
+<body>
+  <script>
+    // `names` marks fixed places on the page: their photo can be changed, not deleted
+    window.SITE = {
+      api: 'gk', name: 'GK Signature', logo: '/images/gk-signature-logo.png', page: '/gk-signature/',
+      sections: [
+        { id: 'gallery', title: 'Gallery', text: 'New photos go to the front.' },
+        { id: 'hero', title: 'Top slideshow', text: 'The photos behind the logo.', names: ['Photo 1', 'Photo 2', 'Photo 3', 'Photo 4'] },
+        { id: 'service', title: 'Services', text: 'One photo for each service.', names: ['Baby Showers & Gender Reveals', 'Birthdays', 'Cradle & Naming Ceremonies', 'Corporate Events', 'Pooja, Festival & Private Events', 'Haldi, Flower & Custom Décor'] },
+        { id: 'why', title: 'Why GK Signature', text: 'The two photos beside the list.', names: ['Photo 1', 'Photo 2'] }
+      ]
+    };
+  </script>
+  <script src="/photos-admin/admin.js"></script>
+</body>
+</html>

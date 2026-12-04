@@ -21,10 +21,14 @@ const MIME = {
 
 http.createServer((req, res) => {
   const { pathname } = new URL(req.url, 'http://x');
-  const api = /^\/api\/(nck|sai)\b/.exec(pathname);
+  const api = /^\/api\/(nck|sai|gk)\b/.exec(pathname);
   if (api) return handle(req, res, api[1]);
-  const p = path.normalize(path.join(ROOT, decodeURIComponent(pathname)));
-  const file = [p, p + '.html', path.join(p, 'index.html')].find(f => f.startsWith(ROOT + path.sep) && fs.existsSync(f) && fs.statSync(f).isFile());
+  const find = (root, url) => {
+    const p = path.normalize(path.join(root, decodeURIComponent(url)));
+    return [p, p + '.html', path.join(p, 'index.html')].find(f => f.startsWith(root + path.sep) && fs.existsSync(f) && fs.statSync(f).isFile());
+  };
+  // GK Signature is its own project; it shows here when its folder is next to this one
+  const file = find(ROOT, pathname) || (pathname.startsWith('/gk-signature/') && find(path.join(ROOT, '..', 'gk-signature-website'), pathname.slice(13)));
   if (!file) { res.writeHead(404); return res.end('Not found'); }
   res.writeHead(200, { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
   fs.createReadStream(file).pipe(res);

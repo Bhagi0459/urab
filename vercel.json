@@ -19,6 +19,7 @@
   "rewrites": [
     { "source": "/api/nck/:path*", "destination": "/api/nck?path=:path*" },
     { "source": "/api/sai/:path*", "destination": "/api/sai?path=:path*" },
+    { "source": "/api/gk/:path*", "destination": "/api/gk?path=:path*" },
     { "source": "/gk-signature/", "destination": "https://gksignature.vercel.app/" },
     { "source": "/gk-signature/:path*", "destination": "https://gksignature.vercel.app/:path*" },
     { "source": "/dm-home-bakery/", "destination": "https://dm-home-bakery.vercel.app/" },

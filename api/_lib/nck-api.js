@@ -1,10 +1,11 @@
 // Naa Cheti Kala — shop and admin API (used by api/nck.js on Vercel and dev/server.js locally).
 // Everything is stored in Postgres: products, photos, orders, expenses, contact details and the admin password.
 // Table names start with nck_, so this can share a database with another site.
-// Sai Clicks (sai-api.js) uses the same login and photo code through /api/sai, with its own password and cookie.
+// Sai Clicks and GK Signature (photos-api.js) use the same login and photo code through /api/sai and /api/gk,
+// each with its own password and cookie.
 const crypto = require('crypto');
 const SEED = require('../../naa-cheti-kala/products.json');
-const sai = require('./sai-api');
+const photos = require('./photos-api');
 
 let sql = null;
 const connect = client => { sql = client; };
@@ -117,7 +118,7 @@ async function saveImage(dataUrl, site = 'nck') {
   return `/api/${site}/img/${id}`;
 }
 async function removeImage(url) {
-  const m = /^\/api\/(?:nck|sai)\/img\/([\w-]+)$/.exec(url || '');
+  const m = /^\/api\/(?:nck|sai|gk)\/img\/([\w-]+)$/.exec(url || '');
   if (m) await sql`DELETE FROM nck_images WHERE id = ${m[1]}`;
 }
 // units used for product prices ("₹650", "₹900 / set") and order quantities ("2 set")
@@ -320,14 +321,15 @@ async function handle(req, res, site = 'nck') {
   try {
     if (!sql) throw Object.assign(new Error('The shop database is not connected yet'), { status: 503 });
     await init();
-    const kit = { sql, kvGet, kvSet, readBody, clean, saveImage, removeImage };
-    if (site === 'sai') await sai.init(kit);
-    // Vercel rewrites /api/nck/… to /api/nck?path=… (and /api/sai the same way); the local server passes the real path
+    const kit = { site, sql, kvGet, kvSet, readBody, clean, saveImage, removeImage };
+    if (site !== 'nck') await photos.init(kit);
+    // Vercel rewrites /api/nck/… to /api/nck?path=… (and /api/sai, /api/gk the same way); the local server passes the real path
     const url = new URL(req.url, 'http://x');
-    const path = '/api/' + (url.pathname.replace(/^\/api\/(nck|sai)(\.js)?\/?/, '') || url.searchParams.get('path') || '');
+    const path = '/api/' + (url.pathname.replace(/^\/api\/(nck|sai|gk)(\.js)?\/?/, '') || url.searchParams.get('path') || '');
     const route = `${req.method} ${path}`;
 
-    if (route === 'GET /api/site' && site === 'sai') return send(res, 200, await sai.photos(kit));
+    // open to other sites, because gksignature.vercel.app shows these photos too
+    if (route === 'GET /api/site' && site !== 'nck') return send(res, 200, await photos.photos(kit), { 'Access-Control-Allow-Origin': '*' });
     if (route === 'GET /api/site') {
       const [settings, products] = await Promise.all([getSettings(), getProducts()]);
       return send(res, 200, { settings: publicSettings(settings), products: products.filter(p => !p.hidden) });
@@ -369,8 +371,8 @@ async function handle(req, res, site = 'nck') {
       await kvSet(site === 'nck' ? 'auth' : site + '-auth', { ...hashPassword(String(body.next)), secret: a.secret });
       return send(res, 200, { ok: true });
     }
-    if (site === 'sai') {
-      const r = await sai.admin(kit, req, path);
+    if (site !== 'nck') {
+      const r = await photos.admin(kit, req, path);
       return r ? send(res, r.error ? 400 : 200, r) : send(res, 404, { error: 'Not found' });
     }
 
