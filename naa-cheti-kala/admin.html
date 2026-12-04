@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Admin · Naa Cheti Kala</title>
+  <link rel="icon" href="/images/naa-cheti-kala/logo.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{--plum:#7a3520;--deep:#2e211a;--gold:#2f5a55;--cream:#fbf4ea;--line:#e6d5bf;--muted:#75655a;--red:#c0392b;--green:#1e9e57}
+    *{box-sizing:border-box;margin:0;padding:0}
+    [hidden]{display:none!important}
+    body{font-family:Poppins,system-ui,sans-serif;background:var(--cream);color:#2e211a;min-height:100vh}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    h1,h2{font-family:Poppins,sans-serif;color:var(--plum)}
+    .login{min-height:100vh;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 30% 20%,#b5552f,var(--deep) 70%)}
+    .login form{background:#fff;padding:36px 30px;border-radius:26px;width:min(380px,100%);text-align:center;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+    .login img{width:90px;height:90px;border-radius:50%;margin:0 auto 14px;display:block;box-shadow:0 0 0 3px #d9a441}
+    .login p{color:var(--muted);margin:6px 0 22px;font-size:.92rem}
+    .field{display:flex;flex-direction:column;gap:6px;text-align:left;margin-bottom:14px}
+    .field label{font-size:.82rem;font-weight:600;color:var(--plum)}
+    .field small{color:var(--muted);font-size:.78rem}
+    input,textarea,select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;outline:none;transition:border-color .2s}
+    input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+    textarea{min-height:90px;resize:vertical}
+    .btn{padding:12px 20px;border-radius:999px;border:0;background:var(--plum);color:#fff;font-weight:600;transition:transform .2s,background .2s}
+    .btn:hover{transform:translateY(-1px)}
+    .btn.gold{background:var(--gold)}.btn.ghost{background:#fff;color:var(--plum);border:1.5px solid var(--line)}
+    .btn.danger{background:#fff;color:var(--red);border:1.5px solid #f1d2cf}
+    .btn.block{width:100%}
+    .err{color:var(--red);font-size:.88rem;min-height:1.2em;margin-top:10px}
+    header{display:flex;align-items:center;gap:14px;padding:14px 16px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+    header img{width:42px;height:42px;border-radius:50%}
+    header h1{font-size:1.2rem;margin-right:auto}
+    header a{color:var(--plum);font-weight:500;text-decoration:none;font-size:.9rem}
+    .tabs{display:flex;gap:8px;padding:16px 16px 0;max-width:1100px;margin:0 auto;flex-wrap:wrap}
+    .tab{padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--plum);font-weight:500}
+    .tab.active{background:var(--plum);color:#fff;border-color:var(--plum)}
+    main{max-width:1100px;margin:0 auto;padding:20px 16px 80px}
+    .panel{display:none}.panel.active{display:block}
+    .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+    .list{display:grid;gap:12px}
+    .row{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px}
+    .thumb{width:72px;height:72px;border-radius:12px;object-fit:cover;background:#f3e6d4;flex:none;display:grid;place-items:center;font-size:1.8rem;overflow:hidden}
+    .thumb img{width:100%;height:100%;object-fit:cover}
+    .info{flex:1;min-width:0}
+    .info b{display:block;color:var(--plum);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .info span{color:var(--muted);font-size:.85rem}
+    .pill{display:inline-block;font-size:.7rem;font-weight:600;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+    .pill.f{background:#fbf0dc;color:#9a6c1d}.pill.s{background:#fde8e6;color:var(--red)}
+    .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+    .acts button{padding:8px 12px;font-size:.85rem}
+    .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+    .toggle{display:flex;align-items:center;gap:10px;font-weight:500;color:var(--plum);margin-bottom:12px}
+    .toggle input{width:20px;height:20px;accent-color:var(--plum)}
+    dialog{margin:auto;border:0;border-radius:24px;padding:0;width:min(560px,calc(100% - 24px));max-height:calc(100vh - 24px);box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+    dialog::backdrop{background:rgba(46,33,26,.55);backdrop-filter:blur(4px)}
+    dialog form{padding:24px}
+    .drop{border:2px dashed var(--line);border-radius:16px;padding:16px;text-align:center;color:var(--muted);cursor:pointer;position:relative}
+    .drop img{max-height:180px;margin:0 auto 10px;border-radius:12px;display:block}
+    .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+    .foot{display:flex;gap:10px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}
+    .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--deep);color:#fff;padding:12px 20px;border-radius:999px;opacity:0;transition:.3s;pointer-events:none;z-index:50}
+    .toast.show{opacity:1;transform:translateX(-50%)}
+    .hint{background:#f3e6d4;border-radius:14px;padding:12px 14px;color:var(--plum);font-size:.88rem;margin-bottom:18px}
+    @media(max-width:640px){.grid2{grid-template-columns:1fr}.row{flex-wrap:wrap}.acts{width:100%;justify-content:flex-start}}
+    /* ---------- orders dashboard ---------- */
+    .sub{color:var(--muted);font:500 .95rem Poppins,sans-serif;margin-left:6px}
+    .btn.small{padding:8px 14px;font-size:.85rem}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+    .kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:2px;text-align:left;font:inherit;color:inherit;position:relative}
+    .kpi small{color:var(--muted);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+    .kpi b{font-family:Poppins,sans-serif;font-size:1.7rem;color:var(--plum);line-height:1.2}
+    .kpi span{color:var(--muted);font-size:.85rem}
+    .kpi-btn{cursor:pointer;transition:border-color .2s}.kpi-btn:hover{border-color:var(--gold)}
+    .delta{position:absolute;top:14px;right:14px;font-style:normal;font-size:.78rem;font-weight:600;padding:3px 8px;border-radius:999px}
+    .delta:empty{display:none}
+    .delta.up{background:#e6f5ec;color:#1b7a43}.delta.down{background:#fde8e6;color:#b03a2e}.delta.flat{background:#f1e8dc;color:var(--muted)}
+    .charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+    .chart-card{padding:18px 18px 12px}
+    .chart-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+    .chart-head h3{font-family:Poppins,sans-serif;color:var(--plum);font-size:1.1rem}
+    .chart-head span{color:var(--muted);font-size:.8rem}
+    .chart{position:relative;height:200px}
+    .chart svg{width:100%;height:100%;display:block;overflow:visible}
+    .chart .grid line{stroke:#efe3d3;stroke-width:1}
+    .chart .axis text{fill:#8f7d6f;font:11px Poppins,sans-serif}
+    .chart .bar{fill:#b5552f;transition:fill .15s}
+    .chart .bar.now{fill:#2f5a55}
+    .chart .bar.hover{fill:#5f2715}
+    .chart .bar.now.hover{fill:#234743}
+    .chart .hit{fill:transparent;cursor:pointer}
+    .empty-chart{height:100%;display:grid;place-items:center;color:var(--muted);font-size:.9rem;text-align:center;padding:0 10px}
+    .hbars{display:grid;gap:10px;padding-top:4px}
+    .hb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:.88rem}
+    .hb .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#2e211a}
+    .hb .vl{color:var(--muted);font-variant-numeric:tabular-nums}
+    .hb .track{grid-column:1/-1;height:8px;border-radius:4px;background:#f3e9db;overflow:hidden}
+    .hb .fill{height:100%;border-radius:4px;background:#b5552f}
+    .tip{position:fixed;z-index:60;pointer-events:none;background:#2e211a;color:#fff;padding:8px 12px;border-radius:10px;font-size:.82rem;line-height:1.35;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);transform:translate(-50%,calc(-100% - 10px));white-space:nowrap}
+    .tip b{font-weight:600}
+    .orders-card{padding:16px}
+    .orders-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+    .month-pick{display:flex;align-items:center;gap:8px;color:var(--plum);font-weight:600;font-size:.9rem}
+    .month-pick input{width:auto;padding:8px 10px}
+    .chips{display:flex;gap:6px;flex-wrap:wrap;margin-right:auto}
+    .chip{padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--plum);font-size:.85rem}
+    .chip.on{background:var(--plum);border-color:var(--plum);color:#fff}
+    .olist{display:grid;gap:8px}
+    .orow{display:grid;grid-template-columns:88px minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+    .orow .od{color:var(--muted);font-size:.85rem}
+    .orow .oi{min-width:0}
+    .orow .oi b{display:block;color:#2e211a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .orow .oi span{color:var(--muted);font-size:.82rem}
+    .orow .oa{font-weight:600;color:var(--plum);font-variant-numeric:tabular-nums;text-align:right}
+    .orow.cancelled .oa{text-decoration:line-through;color:var(--muted)}
+    .orow .ob{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+    .orow .ob button{padding:6px 10px;font-size:.8rem}
+    .pill{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;margin-left:4px}
+    .pill.Pending{background:#fbf0dc;color:#9a6c1d}.pill.Delivered{background:#e6f5ec;color:#1b7a43}.pill.Cancelled{background:#f1e8dc;color:var(--muted)}
+    .ototal{margin-top:12px;text-align:right;color:var(--muted);font-size:.9rem}
+    .ototal b{color:var(--plum)}
+    .olist .none{color:var(--muted);text-align:center;padding:24px 10px}
+    @media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}}
+    @media(max-width:640px){
+      .orow{grid-template-columns:1fr auto}
+      .orow .od{grid-column:1/-1}
+      .orow .ob{grid-column:1/-1}
+      .kpi{padding:14px}
+      .kpi b{font-size:1.35rem}
+      .delta{position:static;align-self:flex-start;margin-top:4px}
+      .chart{height:180px}
+    }
+    .price-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+    .price-row select{width:auto}
+    .qty-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+    .qty-row select{width:auto}
+    .orow .oaddr{display:block;color:var(--muted);font-size:.8rem;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    /* ---------- v4: deliveries, multi-item orders, customers, expenses ---------- */
+    .tabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+    .tab{white-space:nowrap;flex:none}
+    dialog.wide{width:min(720px,calc(100% - 24px))}
+    .up-card{padding:18px;margin-bottom:16px}
+    .up-group{margin-top:10px}
+    .up-group h4{font:600 .8rem Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 8px;display:flex;align-items:center;gap:8px}
+    .up-group h4 span{background:#f3e9db;color:var(--plum);border-radius:999px;padding:1px 8px;letter-spacing:0}
+    .up-group.late h4{color:#b03a2e}.up-group.late h4 span{background:#fde8e6;color:#b03a2e}
+    .up-group.today h4{color:var(--plum)}
+    .up-row{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:8px}
+    .up-group.late .up-row{border-color:#f1c9c4;background:#fffafa}
+    .up-when{font-weight:600;color:var(--plum);font-size:.92rem}
+    .up-when small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+    .up-what{min-width:0}
+    .up-what b{color:#2e211a}
+    .up-what a{color:var(--plum);text-decoration:none}
+    .up-what span{display:block;color:var(--muted);font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .up-what .up-addr{font-size:.8rem}
+    .up-amt{font-weight:600;color:var(--plum);font-variant-numeric:tabular-nums}
+    .up-acts{display:flex;gap:6px}
+    .up-acts button{padding:6px 10px;font-size:.8rem}
+    .olines{display:grid;gap:8px}
+    .oline{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.9fr) 34px;gap:8px;align-items:start;padding:10px;border:1px solid var(--line);border-radius:14px;background:#fffaf3}
+    .ol-item{display:grid;gap:6px}
+    .ol-qty{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+    .ol-qty select{width:auto;padding-left:8px;padding-right:8px}
+    .ol-amt{position:relative}
+    .ol-amt span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+    .ol-amt input{padding-left:26px}
+    .ol-del{width:34px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--muted)}
+    .ol-del:hover{color:var(--red);border-color:#f1d2cf}
+    .ol-hint{grid-column:1/-1;color:var(--muted);font-size:.78rem}
+    .ol-hint:empty{display:none}
+    .olines-foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;color:var(--muted)}
+    .olines-foot b{color:var(--plum);font-size:1.15rem;font-family:Poppins,sans-serif}
+    .cust-hint{display:block;color:#1b7a43;font-size:.8rem;margin:-6px 0 10px}
+    .cust-hint:empty{display:none}
+    .kpis.three{grid-template-columns:repeat(3,1fr)}
+    .kpi-name{font-size:1.2rem!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .kpi-small{font-size:1.3rem!important}
+    #eProfit.loss,#eLast.loss{color:#b03a2e}
+    .chart .bar.neg{fill:#b8576f}
+    .chart .grid line.zero{stroke:#dcc9b1}
+    .c-search{margin-bottom:12px}
+    .clist{display:grid;gap:8px}
+    .crow{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+    .crow.open{border-color:var(--lav,#d9a441)}
+    .c-main{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:12px 14px;background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+    .c-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#f3e6d4;color:var(--plum);font-weight:600}
+    .c-id{min-width:0}.c-id b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .c-id small,.c-num small{color:var(--muted);font-size:.8rem}
+    .c-id em{font-style:normal;color:#1b7a43;font-weight:600}
+    .c-num{text-align:right}.c-num b{display:block;color:var(--plum)}
+    .c-more{padding:0 14px 14px}
+    .c-acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+    .c-acts .btn{padding:8px 14px;font-size:.85rem;text-decoration:none}
+    .c-addr{color:var(--muted);font-size:.85rem;margin-bottom:8px}
+    .c-hist{display:grid;gap:6px}
+    .c-order{display:grid;grid-template-columns:60px minmax(0,1fr) auto auto;gap:10px;align-items:center;font-size:.85rem;padding:8px 10px;border-radius:10px;background:#fbf4ea}
+    .c-order.cancelled b{text-decoration:line-through;color:var(--muted)}
+    .c-items{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .erow{display:grid;grid-template-columns:88px minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+    .erow .od{color:var(--muted);font-size:.85rem}.erow .oi b{display:block}.erow .oi span{color:var(--muted);font-size:.82rem}
+    .erow .oa{font-weight:600;color:var(--plum);text-align:right}.erow .ob{display:flex;gap:6px}.erow .ob button{padding:6px 10px;font-size:.8rem}
+    @media(max-width:900px){.kpis.three{grid-template-columns:1fr 1fr}}
+    @media(max-width:640px){
+      .up-row{grid-template-columns:62px minmax(0,1fr) auto}
+      .up-acts{grid-column:1/-1}
+      .oline{grid-template-columns:minmax(0,1fr) 34px}
+      .ol-item,.ol-qty{grid-column:1/-1}
+      .ol-qty{grid-template-columns:minmax(0,1fr) 96px}
+      .ol-amt{grid-column:1/2}
+      .erow{grid-template-columns:1fr auto}.erow .od,.erow .ob{grid-column:1/-1}
+      .c-order{grid-template-columns:54px minmax(0,1fr) auto}.c-order .pill{display:none}
+    }
+    .pw-wrap{position:relative}
+    .pw-wrap input{padding-right:48px}
+    .pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:10px;background:transparent;color:var(--muted);display:grid;place-items:center}
+    .pw-eye:hover{background:#f3e9db;color:var(--plum)}
+    .pw-eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .login-note{color:var(--muted);font-size:.85rem;margin-top:6px}
+    .login-note:empty{display:none}
+    dialog.ask{width:min(420px,calc(100% - 24px))}
+    dialog.ask form{padding:22px}
+    .ask-msg{color:#2e211a;line-height:1.5;margin-bottom:16px}
+    .btn.danger-solid{background:var(--red);color:#fff;border:0}
+    .foot-left{margin-right:auto}
+    .eline{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,.8fr) 34px;gap:8px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;background:#fffaf3}
+    @media(max-width:640px){.eline{grid-template-columns:minmax(0,1fr) 34px}.eline .el-cat,.eline .el-desc{grid-column:1/-1}}
+    .period{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;background:#fff}
+    .seg button{border:0;background:none;padding:6px 12px;border-radius:999px;font-size:.82rem;color:var(--plum);font-weight:500}
+    .seg button.on{background:var(--plum);color:#fff}
+    .range{display:inline-flex;gap:10px;flex-wrap:wrap}
+    .range[hidden],.month-pick[hidden]{display:none}
+    .range input{width:auto;padding:8px 10px}
+    /* ---------- tidier charts ---------- */
+    .chart{height:230px}
+    .chart .grid line{stroke:#efe3d3;stroke-width:1;stroke-dasharray:3 4}
+    .chart .grid line.base{stroke:#dcc9b1;stroke-dasharray:none}
+    .chart .axis text{fill:#8f7d6f;font:500 11px Poppins,sans-serif}
+    .chart .x-label{fill:#8f7d6f;font:500 11px Poppins,sans-serif}
+    .chart .x-label.now{fill:#234743;font-weight:600}
+    .chart .top-label{fill:#75655a;font:600 11px Poppins,sans-serif}
+    .chart .top-label.now{fill:#234743}
+    .chart .bar{fill:#b5552f}
+    .chart-head h3 small{font:500 .78rem Poppins,sans-serif;color:var(--muted);margin-left:6px}
+    @media(max-width:640px){.chart{height:210px}.chart-card .chart-head{flex-direction:column;align-items:flex-start;gap:2px}}
+  </style>
+</head>
+<body>
+  <section class="login" id="loginView" hidden>
+    <form id="loginForm">
+      <img src="/images/naa-cheti-kala/logo.jpg" alt="" />
+      <h1>Admin Login</h1>
+      <p>Manage products & contact details</p>
+      <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required /></div>
+      <button class="btn block">Log in</button>
+      <div class="err" id="loginErr"></div>
+      <p class="login-note" id="loginNote"></p>
+    </form>
+  </section>
+
+  <div id="appView" hidden>
+    <header>
+      <img src="/images/naa-cheti-kala/logo.jpg" alt="" />
+      <h1>Naa Cheti Kala · Admin</h1>
+      <a href="/naa-cheti-kala" target="_blank">View site ↗</a>
+      <button class="btn ghost" id="logout">Log out</button>
+    </header>
+    <div class="tabs">
+      <button class="tab active" data-tab="orders">📒 Orders</button>
+      <button class="tab" data-tab="customers">👥 Customers</button>
+      <button class="tab" data-tab="expenses">💸 Expenses</button>
+      <button class="tab" data-tab="products">🧵 Products</button>
+      <button class="tab" data-tab="settings">📞 Contact & Info</button>
+      <button class="tab" data-tab="security">🔒 Password</button>
+    </div>
+    <main>
+      <section class="panel active" id="orders">
+        <div class="bar"><h2>Orders <span class="sub" id="todayLabel"></span></h2><button class="btn gold" id="addOrder">+ Log order</button></div>
+
+        <div class="card up-card" id="upcoming">
+          <div class="chart-head"><h3>🚚 Upcoming deliveries</h3><span id="upCount"></span></div>
+          <div id="upList"></div>
+        </div>
+
+        <div class="kpis" id="kpis">
+          <div class="kpi"><small>Today</small><b id="kToday">₹0</b><span id="kTodayN">0 orders</span></div>
+          <div class="kpi"><small>This month</small><b id="kMonth">₹0</b><span id="kMonthN">0 orders</span><em id="kDelta" class="delta"></em></div>
+          <div class="kpi"><small>Avg order (this month)</small><b id="kAvg">₹0</b><span id="kLast">Last month ₹0</span></div>
+          <button class="kpi kpi-btn" id="kPendingBtn" type="button"><small>Pending</small><b id="kPending">0</b><span>see deliveries ↑</span></button>
+        </div>
+
+        <div class="charts">
+          <div class="card chart-card"><div class="chart-head"><h3>Daily sales</h3><span>Last 30 days</span></div><div class="chart" id="chDaily" role="img"></div></div>
+          <div class="card chart-card"><div class="chart-head"><h3>Monthly sales</h3><span>Last 12 months · number on bar = orders</span></div><div class="chart" id="chMonthly" role="img"></div></div>
+          <div class="card chart-card"><div class="chart-head"><h3>Top items</h3><span>This month</span></div><div class="hbars" id="chTop"></div></div>
+          <div class="card chart-card"><div class="chart-head"><h3>Where orders come from</h3><span>This month</span></div><div class="hbars" id="chChannel"></div></div>
+        </div>
+
+        <div class="card orders-card">
+          <div class="orders-tools">
+            <div class="period">
+              <div class="seg" id="oMode" role="group" aria-label="Show"><button type="button" class="on" data-mode="month">Month</button><button type="button" data-mode="range">Custom range</button></div>
+              <label class="month-pick">Month <input type="month" id="oMonth"></label>
+              <span class="range" id="oRange" hidden><label class="month-pick">From <input type="date" id="oFrom"></label><label class="month-pick">To <input type="date" id="oTo"></label></span>
+            </div>
+            <div class="chips" id="oFilter">
+              <button class="chip on" data-s="">All</button><button class="chip" data-s="Pending">Pending</button><button class="chip" data-s="Delivered">Delivered</button><button class="chip" data-s="Cancelled">Cancelled</button>
+            </div>
+            <button class="btn ghost small" id="oCsv" type="button">⬇ CSV</button>
+          </div>
+          <div class="olist" id="oList"></div>
+          <div class="ototal" id="oTotal"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="customers">
+        <div class="bar"><h2>Customers</h2><button class="btn ghost small" id="cCsv" type="button">⬇ CSV</button></div>
+        <div class="kpis three">
+          <div class="kpi"><small>Customers</small><b id="cTotal">0</b><span>with a name or phone</span></div>
+          <div class="kpi"><small>Repeat customers</small><b id="cRepeat">0</b><span id="cRepeatPct"></span></div>
+          <div class="kpi"><small>Top customer</small><b id="cTop" class="kpi-name">—</b><span id="cTopSub"></span></div>
+        </div>
+        <div class="card orders-card">
+          <input type="search" id="cSearch" placeholder="Search by name, phone or area…" class="c-search" />
+          <div class="clist" id="cList"><div class="none">Loading…</div></div>
+        </div>
+      </section>
+
+      <section class="panel" id="expenses">
+        <div class="bar"><h2>Expenses &amp; profit</h2><button class="btn gold" id="addExpense">+ Add expense</button></div>
+        <div class="kpis">
+          <div class="kpi"><small>Sales this month</small><b id="eSales">₹0</b><span>from orders</span></div>
+          <div class="kpi"><small>Spent this month</small><b id="eSpent">₹0</b><span>expenses</span></div>
+          <div class="kpi"><small>Profit this month</small><b id="eProfit">₹0</b><span id="eMargin"></span></div>
+          <div class="kpi"><small>Profit last month</small><b id="eLast" class="kpi-small">₹0</b><span>sales − expenses</span></div>
+        </div>
+        <div class="charts">
+          <div class="card chart-card"><div class="chart-head"><h3>Profit by month</h3><span>Last 12 months</span></div><div class="chart" id="chProfit" role="img"></div></div>
+          <div class="card chart-card"><div class="chart-head"><h3>Where the money goes</h3><span>This month</span></div><div class="hbars" id="chCats"></div></div>
+        </div>
+        <div class="card orders-card">
+          <div class="orders-tools">
+            <div class="period">
+              <div class="seg" id="eMode" role="group" aria-label="Show"><button type="button" class="on" data-mode="month">Month</button><button type="button" data-mode="range">Custom range</button></div>
+              <label class="month-pick">Month <input type="month" id="eMonth"></label>
+              <span class="range" id="eRange" hidden><label class="month-pick">From <input type="date" id="eFrom"></label><label class="month-pick">To <input type="date" id="eTo"></label></span>
+            </div>
+            <span style="margin-right:auto"></span>
+            <button class="btn ghost small" id="eCsv" type="button">⬇ CSV</button>
+          </div>
+          <div class="olist" id="eList"></div>
+          <div class="ototal" id="eTotal"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="products">
+        <div class="bar"><h2>Products <span id="count" style="color:var(--muted);font-size:1rem"></span></h2><button class="btn gold" id="addBtn">+ Add product</button></div>
+        <div class="list" id="plist"></div>
+      </section>
+
+      <section class="panel" id="settings">
+        <form class="card" id="settingsForm">
+          <div class="grid2">
+            <div class="field"><label>WhatsApp number</label><input name="whatsapp" inputmode="tel" placeholder="9876543210" /><small id="waStatus"></small></div>
+            <div class="field"><label>Instagram username</label><input name="instagram" /></div>
+          </div>
+          <div class="field"><label>Email</label><input name="email" type="email" /></div>
+          <div class="field"><label>Announcement bar</label><input name="announcement" placeholder="Pre-orders open for Sankranti" /><small>Leave empty to hide the top bar.</small></div>
+          <div class="field"><label>Diwali fireworks when the shop opens</label><select name="crackers"><option value="">Off</option><option value="on">On</option></select></div>
+          <div class="foot"><button class="btn">Save changes</button></div>
+        </form>
+      </section>
+
+      <section class="panel" id="security">
+        <form class="card" id="pwForm" style="max-width:440px">
+          <div class="field"><label>Current password</label><input name="current" type="password" required autocomplete="current-password" /></div>
+          <div class="field"><label>New password</label><input name="next" type="password" minlength="8" required autocomplete="new-password" /></div>
+          <div class="foot"><button class="btn">Change password</button></div>
+          <div class="err" id="pwErr"></div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="dlg">
+    <form id="pform" method="dialog">
+      <h2 id="dlgTitle" style="margin-bottom:16px">Add product</h2>
+      <div class="field"><label>Name</label><input name="name" required maxlength="120" /></div>
+      <div class="grid2">
+        <div class="field"><label>Categories</label><input name="category" list="cats" required maxlength="80" placeholder="Crochet, Festive" /><datalist id="cats"></datalist><small>More than one? Put a comma between them.</small></div>
+        <div class="field"><label>Price (₹)</label>
+          <div class="price-row"><input name="priceValue" type="number" min="0" step="0.01" inputmode="decimal" placeholder="650" />
+            <select name="priceUnit" aria-label="Price is per"><option value="pcs">per piece</option><option value="set">per set</option><option value="pair">per pair</option><option value="box">per box</option><option value="dozen">per dozen</option><option value="pack">per pack</option></select></div>
+          <small>Empty = shows “Price on request”</small></div>
+      </div>
+      <div class="field"><label>Description</label><textarea name="description" maxlength="400"></textarea></div>
+      <div class="field"><label>Photo</label>
+        <div class="drop" id="drop"><div id="preview"></div><span id="dropText">Tap to upload a photo</span><input type="file" accept="image/*" id="file" /></div>
+        <button type="button" class="btn ghost" id="rmImg" style="margin-top:8px;display:none">Remove photo</button>
+      </div>
+      <label class="toggle"><input type="checkbox" name="featured" /> ★ Bestseller (shows first)</label>
+      <label class="toggle"><input type="checkbox" name="available" checked /> Available (uncheck = Sold out)</label>
+      <label class="toggle"><input type="checkbox" name="hidden" /> Hide from the website</label>
+      <div class="foot">
+        <button type="button" class="btn ghost" id="cancel">Cancel</button>
+        <button type="submit" class="btn" id="saveBtn">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="odlg" class="wide">
+    <form id="oform" method="dialog">
+      <h2 id="odTitle" style="margin-bottom:16px">Log order</h2>
+      <div class="grid2">
+        <div class="field"><label>Order date</label><input name="date" type="date" required /></div>
+        <div class="field"><label>Status</label><select name="status"><option>Pending</option><option>Delivered</option><option>Cancelled</option></select></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Delivery date</label><input name="deliveryDate" type="date" /></div>
+        <div class="field"><label>Delivery time</label><input name="deliveryTime" type="time" /></div>
+      </div>
+
+      <div class="field"><label>Items</label>
+        <div id="oLines" class="olines"></div>
+        <div class="olines-foot"><button type="button" class="btn ghost small" id="oAddLine">+ Add item</button><span>Total <b id="oTotalAmt">₹0</b></span></div>
+      </div>
+
+      <div class="grid2">
+        <div class="field"><label>Customer name</label><input name="customer" maxlength="80" list="custList" autocomplete="off" /><datalist id="custList"></datalist></div>
+        <div class="field"><label>Phone</label><input name="phone" inputmode="tel" maxlength="20" /></div>
+      </div>
+      <small id="custHint" class="cust-hint"></small>
+      <div class="field"><label>Delivery address</label><textarea name="address" maxlength="400" rows="2" placeholder="House no, street, area, landmark — leave empty for pickup"></textarea></div>
+      <div class="field"><label>Order came from</label><select name="channel"><option>WhatsApp</option><option>Instagram</option><option>Phone call</option><option>Walk-in</option><option>Other</option></select></div>
+      <div class="field"><label>Notes</label><textarea name="notes" maxlength="300" rows="2" placeholder="Names to stitch, colours, theme…"></textarea></div>
+      <div class="foot">
+        <button type="button" class="btn danger foot-left" id="oDelete" hidden>Delete order</button>
+        <button type="button" class="btn ghost" id="oCancel">Cancel</button>
+        <button type="submit" class="btn" id="oSave">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="edlg" class="wide">
+    <form id="eform" method="dialog">
+      <h2 id="edTitle" style="margin-bottom:16px">Add expenses</h2>
+      <div class="field" style="max-width:240px"><label>Date</label><input name="date" type="date" required /></div>
+      <div class="field"><label>Expenses</label>
+        <div id="eLines" class="olines"></div>
+        <div class="olines-foot"><button type="button" class="btn ghost small" id="eAddLine">+ Add another</button><span>Total <b id="eTotalAmt">₹0</b></span></div>
+      </div>
+      <div class="foot">
+        <button type="button" class="btn ghost" id="eCancel">Cancel</button>
+        <button type="submit" class="btn" id="eSave">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+  <div class="toast" id="toast"></div>
+  <script src="/naa-cheti-kala/admin-kit.js"></script>
+  <script src="/naa-cheti-kala/admin-orders.js"></script>
+  <script src="/naa-cheti-kala/admin-customers.js"></script>
+  <script src="/naa-cheti-kala/admin-expenses.js"></script>
+  <script src="/naa-cheti-kala/admin.js"></script>
+</body>
+</html>

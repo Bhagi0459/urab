@@ -1,5 +1,6 @@
 {
   "cleanUrls": true,
+  "regions": ["sin1"],
   "headers": [
     {
       "source": "/images/(.*)",
@@ -16,6 +17,7 @@
     { "source": "/bakery", "destination": "/dm-home-bakery/", "permanent": false }
   ],
   "rewrites": [
+    { "source": "/api/nck/:path*", "destination": "/api/nck?path=:path*" },
     { "source": "/gk-signature/", "destination": "https://gksignature.vercel.app/" },
     { "source": "/gk-signature/:path*", "destination": "https://gksignature.vercel.app/:path*" },
     { "source": "/dm-home-bakery/", "destination": "https://dm-home-bakery.vercel.app/" },

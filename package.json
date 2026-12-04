@@ -1,0 +1,6 @@
+{
+  "name": "urab",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "dependencies": { "@neondatabase/serverless": "^0.10.4" }
+}

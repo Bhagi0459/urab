@@ -1,0 +1,6 @@
+{
+  "name": "urab-dev",
+  "private": true,
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "@electric-sql/pglite": "^0.3.0" }
+}

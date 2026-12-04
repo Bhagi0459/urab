@@ -22,7 +22,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&family=Tiro+Telugu&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&family=Tiro+Telugu&family=Baloo+Tammudu+2:wght@600&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
   {
@@ -95,15 +95,7 @@
     .btn:hover { transform: translateY(-2px); }
     .btn-primary { background: var(--terracotta); color: #fff; box-shadow: 0 10px 26px rgba(181, 85, 47, .3); }
     .btn-outline { border-color: var(--teal); color: var(--teal); }
-    .hero-art { position: relative; aspect-ratio: 1; max-width: 440px; justify-self: center; width: 100%; }
-    .hero-art .ring { position: absolute; inset: 0; border-radius: 50%; border: 2px dashed rgba(181, 85, 47, .35); animation: spin 60s linear infinite; }
-    .hero-art .disc { position: absolute; inset: 8%; border-radius: 50%; overflow: hidden; border: 6px solid var(--card); box-shadow: var(--shadow); }
-    .hero-art .disc img { width: 100%; height: 100%; object-fit: cover; }
-    .hero-art .badge { position: absolute; top: 2%; right: 2%; width: 26%; aspect-ratio: 1; border-radius: 50%; border: 4px solid var(--card); box-shadow: var(--shadow); }
-    .hero-art .chip { position: absolute; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: .8rem; font-weight: 500; box-shadow: var(--shadow); white-space: nowrap; }
-    .chip.c1 { top: 8%; left: -4%; } .chip.c2 { bottom: 14%; right: -6%; } .chip.c3 { bottom: 2%; left: 10%; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; text-align: center; } .hero p { margin-inline: auto; } .btns { justify-content: center; } .hero-art { max-width: 300px; } .chip.c1 { left: 0; } .chip.c2 { right: 0; } }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; text-align: center; } .hero p { margin-inline: auto; } .btns { justify-content: center; } }
 
     /* ---------- Sections ---------- */
     section { padding: 90px 0; }
@@ -173,45 +165,8 @@
     .shop-note { text-align: center; color: var(--muted); font-size: .88rem; margin-top: 26px; }
 
 
-    /* ---------- Diwali special ---------- */
-    .diwali { position: relative; overflow: hidden; color: #fbeee0; background: radial-gradient(circle at 20% 0%, rgba(255, 184, 77, .25), transparent 45%), radial-gradient(circle at 90% 100%, rgba(217, 164, 65, .2), transparent 50%), linear-gradient(160deg, #3b0f14, #5a1a12 55%, #2a0c0c); }
-    .diwali .section-head h2 { color: #fff; }
-    .diwali .section-head p { color: #f3d9c2; }
-    .diwali .eyebrow { color: #ffcf6e; }
-    .diwali .glow { color: #ffcf6e; font-style: italic; text-shadow: 0 0 18px rgba(255, 190, 80, .55); }
-    .deadline { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: -18px 0 26px; }
-    .deadline span { padding: 8px 16px; border-radius: 999px; font-size: .88rem; font-weight: 500; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 207, 110, .35); }
-    .deadline .countdown { background: #ffcf6e; color: #3b0f14; font-weight: 700; border-color: #ffcf6e; }
-    .diwali-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 36px; }
-    .btn-wa { background: #25d366; color: #fff; }
-    .btn-ig { color: #fff; background: linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888); }
-    .diwali .items .item { background: #fffaf3; border-color: rgba(255, 207, 110, .4); color: var(--ink); }
-    .diwali .item-tag { background: #ffcf6e; color: #3b0f14; }
-    .diwali-note { text-align: center; color: #f3d9c2; font-size: .85rem; margin-top: 24px; }
-    .item-actions { display: flex; gap: 8px; margin-top: 6px; }
-    .item-actions .order-btn { flex: 1; margin-top: 0; }
-    .order-btn.wa { background: #1f9d55; }
-    .order-btn.wa:hover { background: #178244; }
-    .ig-mini { flex: none; width: 44px; display: grid; place-items: center; border-radius: 999px; color: #fff; background: linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888); }
-    .ig-mini svg { width: 18px; height: 18px; }
-    .nav-diwali { color: #b5552f !important; font-weight: 600; }
-
     /* ---------- Crackers on page open ---------- */
     #crackers, #diyas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 90; pointer-events: none; transition: opacity .8s; }
-
-    /* ---------- Photo popup ---------- */
-    .item-img img { cursor: zoom-in; }
-    .lightbox { position: fixed; inset: 0; z-index: 95; display: none; align-items: center; justify-content: center; padding: 56px 16px 70px; background: rgba(20, 12, 8, .92); }
-    .lightbox.open { display: flex; }
-    .lightbox figure { margin: 0; max-width: min(900px, 100%); text-align: center; }
-    .lightbox img { max-width: 100%; max-height: calc(100svh - 150px); border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
-    .lightbox figcaption { color: #fbeee0; margin-top: 12px; font-size: .95rem; }
-    .lightbox button { position: absolute; width: 46px; height: 46px; border: 0; border-radius: 50%; cursor: pointer; font-size: 1.4rem; color: #fff; background: rgba(255, 255, 255, .14); }
-    .lightbox button:hover { background: rgba(255, 255, 255, .26); }
-    .lb-close { top: 14px; right: 14px; }
-    .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
-    .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
-    @media (max-width: 600px) { .lb-prev, .lb-next { top: auto; bottom: 14px; transform: none; } .lb-prev { left: calc(50% - 56px); } .lb-next { right: calc(50% - 56px); } }
 
     /* ---------- Chat float + toast ---------- */
     .chat-float { position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: #fff; box-shadow: 0 10px 25px rgba(0,0,0,.25); background: linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888); }
@@ -238,20 +193,21 @@
     footer { --follow-card: var(--card); --follow-line: var(--line); --follow-ink: var(--ink); }
     footer .follow { padding: 0 16px; }
   </style>
+  <link rel="stylesheet" href="/naa-cheti-kala/shop.css">
 </head>
 <body>
 
   <nav class="nav">
+    <p class="announce" id="announce" hidden></p>
     <div class="container">
       <a href="/naa-cheti-kala" class="brand"><img src="/images/naa-cheti-kala/logo.jpg" alt="Naa Cheti Kala logo"><div><strong>Naa Cheti Kala</strong><small>A URAB brand</small></div></a>
       <ul class="nav-links">
-        <li class="diwali-only"><a href="#diwali" class="nav-diwali">🪔 Diwali</a></li>
         <li class="hide-sm"><a href="#items">Shop</a></li>
         <li class="hide-sm"><a href="#collections">Collections</a></li>
         <li class="hide-sm"><a href="#order">How to order</a></li>
         <li class="hide-sm"><a href="https://www.instagram.com/naa_cheti_kala/" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="/" class="urab-link" title="Back to URAB"><img src="/images/logo.png" alt="URAB"></a></li>
-        <li><a href="#contact" class="nav-cta" data-order="Hi Naa Cheti Kala, I'd like to place an order.">Order</a></li>
+        <li><button type="button" class="nav-cta" data-open-bag>Bag <span class="bag-count">0</span></button></li>
       </ul>
     </div>
   </nav>
@@ -264,42 +220,21 @@
         <div class="te te-title" lang="te">నా చేతి కళ - Dhana</div>
         <p>Customised birthday gifts, hand embroidery, crochet and festive décor by Arts of Dhana. Every piece is made by hand on pre-booking, especially for you, and shipped anywhere.</p>
         <div class="btns">
-          <a href="#diwali" class="btn btn-primary diwali-only">🪔 Diwali Special</a>
-          <a href="#items" class="btn btn-outline">Shop items</a>
-          <a href="#contact" class="btn btn-outline" data-order="Hi Naa Cheti Kala, I'd like to pre-book a customised gift.">Pre-book a custom gift</a>
+          <a href="#items" class="btn btn-primary">Shop items</a>
+          <a href="#own-design" class="btn btn-outline">Send your own design</a>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="ring"></div>
-        <div class="disc"><img src="/images/naa-cheti-kala/lotus-lamps.jpg" alt=""></div>
-        <img class="badge" src="/images/naa-cheti-kala/logo.jpg" alt="">
-        <div class="chip c1">🎂 Birthday gifts</div>
-        <div class="chip c2">🧶 Crochet décor</div>
-        <div class="chip c3">📦 We ship anywhere</div>
+      <div class="hoop-art">
+        <div class="hoop">
+          <canvas id="hoop" role="img" aria-label="Embroidery hoop with a pink lotus and a name stitched in thread"></canvas>
+          <svg id="needle" viewBox="0 0 70 70" aria-hidden="true"><path d="M3 67 58 12" stroke="#8d949c" stroke-width="3.4" stroke-linecap="round"/><path d="M4 65 56 13" stroke="#f3f5f7" stroke-width="1.1" stroke-linecap="round"/><path d="M55 15c9-12 18-4 9 5s-2 18 4 22" fill="none" stroke="#c8205f" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <label for="hoopName">Type a name and watch it being stitched</label>
+        <input id="hoopName" maxlength="16" autocomplete="off" placeholder="Sita, అమ్మ, Arjun">
+        <p class="hoop-order">Order this hoop on <a href="#contact" class="needs-wa" data-chat="Hi Naa Cheti Kala, I'd like a hand-embroidered lotus hoop. The name and date are: ">WhatsApp</a> <a href="#contact" data-ig="Hi Naa Cheti Kala, I'd like a hand-embroidered lotus hoop. The name and date are: ">Instagram</a></p>
       </div>
     </div>
   </header>
-
-  <section id="diwali" class="diwali diwali-only">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">✨ Diwali Special 2026 ✨</span>
-        <h2>Light up your Diwali, <span class="glow">handmade</span></h2>
-        <p>Lotus hangings, diya stands, wall diyas, torans and Shubh-Labh pieces, handmade to order for your home and for gifting.</p>
-      </div>
-      <div class="deadline">
-        <span class="countdown" id="diwali-countdown">Order by 1 November</span>
-        <span>🚚 Delivered before Diwali</span>
-        <span>📦 We ship anywhere</span>
-      </div>
-      <div class="diwali-ctas">
-        <a class="btn btn-wa" href="#contact" data-order="Hi Naa Cheti Kala, I'd like to order from the Diwali collection.">Order on WhatsApp</a>
-        <a class="btn btn-ig" href="https://ig.me/m/naa_cheti_kala" target="_blank" rel="noopener" data-ig="Hi Naa Cheti Kala, I'd like to order from the Diwali collection.">Ask on Instagram</a>
-      </div>
-      <div class="items" id="diwali-grid"></div>
-      <p class="diwali-note">Photos show the designs. Every piece is handmade to order by Dhana, so colours and small details can vary. Tap a photo to see it bigger.</p>
-    </div>
-  </section>
 
   <section id="collections">
     <div class="container">
@@ -316,13 +251,16 @@
         <div class="cat"><div class="icon">🛍️</div><h3>Return Gifts</h3><p>Handmade return gifts for baby showers, birthdays, house warmings and pujas.</p></div>
         <div class="cat"><div class="icon">🎁</div><h3>Every Occasion</h3><p>Anniversaries, weddings, baby showers and more. Share a photo or idea and we'll make it by hand.</p></div>
       </div>
-      <div class="prebook">
-        <span class="big" aria-hidden="true">🗓️</span>
+      <div class="prebook" id="own-design">
+        <span class="big" aria-hidden="true">💡</span>
         <div>
-          <h3>Customised gifts on pre-booking</h3>
-          <p>Every gift is handmade to order. Message us early with the occasion and date so we can book your slot.</p>
+          <h3>Have your own design in mind?</h3>
+          <p>Send us a photo, a sketch or just the idea, with the date you need it. We'll try to make it by hand, and tell you the price before we start.</p>
         </div>
-        <a href="#contact" class="btn btn-light" data-order="Hi Naa Cheti Kala, I'd like to pre-book a customised gift.">Pre-book now</a>
+        <div class="own-btns">
+          <a href="#contact" class="btn btn-light needs-wa" data-chat="Hi Naa Cheti Kala, I have my own design idea. I'll send the photo here. The occasion and date are: ">Send on WhatsApp</a>
+          <a href="#contact" class="btn btn-ghost" data-ig="Hi Naa Cheti Kala, I have my own design idea. I'll send the photo here. The occasion and date are: ">Send on Instagram</a>
+        </div>
       </div>
     </div>
   </section>
@@ -332,11 +270,11 @@
       <div class="section-head">
         <span class="eyebrow">Shop</span>
         <h2>Our <span class="accent">handmade</span> items</h2>
-        <p>Every item can be customised with names, colours and themes. Tap Order to chat with us and pre-book.</p>
+        <p>Every item can be customised with names, colours and themes. Add what you like to your bag, see the total and send us the list.</p>
       </div>
-      <div class="filters" role="group" aria-label="Filter items"></div>
-      <div class="items" id="item-grid"></div>
-      <p class="shop-note">Looking for something else? <a href="#contact" data-order="Hi Naa Cheti Kala, I'd like a customised gift.">Ask for a custom gift</a> or see more on <a href="https://www.instagram.com/naa_cheti_kala/" target="_blank" rel="noopener">@naa_cheti_kala</a>.<br>Planning an event in Hyderabad? See our <a href="/#combos">Celebration Combos</a> with GK Signature décor.</p>
+      <div class="filters" id="filters" role="group" aria-label="Filter items"></div>
+      <div class="items" id="grid"></div>
+      <p class="shop-note">Looking for something else? <a href="#contact" data-chat="Hi Naa Cheti Kala, I'd like a customised gift.">Ask for a custom gift</a> or see more on <a href="https://www.instagram.com/naa_cheti_kala/" target="_blank" rel="noopener">@naa_cheti_kala</a>.<br>Planning an event in Hyderabad? See our <a href="/#combos">Celebration Combos</a> with GK Signature décor.</p>
     </div>
   </section>
 
@@ -347,7 +285,7 @@
         <h2>Simple, <span class="accent">personal</span>, made to order</h2>
       </div>
       <div class="steps">
-        <div class="step"><h3>Pre-book on chat</h3><p>Tap Order and message us the item, occasion, date and any names or photos to include.</p></div>
+        <div class="step"><h3>Send your bag</h3><p>Add items with the names, colours or date you want, then send the list to us on chat.</p></div>
         <div class="step"><h3>Get a quote</h3><p>We confirm the design, price and delivery date before we start.</p></div>
         <div class="step"><h3>We craft it</h3><p>Your order is made by hand, with progress photos shared along the way.</p></div>
         <div class="step"><h3>Shipped with love</h3><p>Carefully packed and shipped to your doorstep, wherever you are.</p></div>
@@ -361,8 +299,8 @@
       <h2>Order something handmade</h2>
       <p>Birthday or any occasion, tell us what you have in mind and we'll get back to you with ideas and a quote.</p>
       <div class="btns">
-        <a href="#contact" class="btn btn-light" data-order="Hi Naa Cheti Kala, I'd like to place an order."><svg class="ig-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg><span class="chat-label">Chat on Instagram</span></a>
-        <a href="mailto:support@urab.in?subject=Naa%20Cheti%20Kala%20order" class="btn btn-ghost">support@urab.in</a>
+        <a href="#contact" class="btn btn-light" data-chat="Hi Naa Cheti Kala, I'd like to place an order."><svg class="ic-wa" viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1-1.6-1.5-3.5-1.5-5.4C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.5S21.8 26.1 16 26.1z"/></svg><svg class="ic-ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg><span class="chat-label">Chat on WhatsApp</span></a>
+        <a id="mail" href="mailto:support@urab.in?subject=Naa%20Cheti%20Kala%20order" class="btn btn-ghost">support@urab.in</a>
         <a href="https://www.instagram.com/naa_cheti_kala/" target="_blank" rel="noopener" class="btn btn-ghost">Instagram @naa_cheti_kala</a>
       </div>
     </div>
@@ -382,326 +320,40 @@
     <p>&copy; <span id="year">2026</span> Naa Cheti Kala · URAB. All rights reserved.</p>
   </footer>
 
-  <a class="chat-float" href="#contact" data-order="Hi Naa Cheti Kala, I have a question." aria-label="Chat with Naa Cheti Kala"><svg class="ig-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg></a>
+  <button type="button" class="bag-bar" data-open-bag hidden><span id="barCount"></span><b id="barTotal"></b></button>
+  <a class="chat-float" href="#contact" data-chat="Hi Naa Cheti Kala, I have a question." aria-label="Chat with Naa Cheti Kala"><svg class="ic-wa" viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1-1.6-1.5-3.5-1.5-5.4C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.5S21.8 26.1 16 26.1z"/></svg><svg class="ic-ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg></a>
+  <dialog id="item" class="sheet item-sheet" aria-labelledby="iName">
+    <button type="button" class="x" data-close aria-label="Close">✕</button>
+    <img id="iImg" alt="">
+    <form id="iForm" method="dialog">
+      <h2 id="iName"></h2>
+      <p class="price" id="iPrice"></p>
+      <p id="iDesc"></p>
+      <label for="iNote">Personalise it <small>(optional)</small></label>
+      <textarea id="iNote" rows="2" maxlength="200" placeholder="Names, colours, message, date"></textarea>
+      <div class="buy">
+        <div class="step"><button type="button" data-q="-1" aria-label="One less">−</button><output id="iQty">1</output><button type="button" data-q="1" aria-label="One more">+</button></div>
+        <button class="btn btn-buy" id="iAdd">Add to bag</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="bag" class="sheet bag-sheet" aria-labelledby="bagTitle">
+    <button type="button" class="x" data-close aria-label="Close">✕</button>
+    <h2 id="bagTitle">Your bag</h2>
+    <div id="bagLines"></div>
+    <div id="bagFoot">
+      <p class="total"><span>Total</span><b id="bagTotal"></b></p>
+      <p class="small" id="bagNote"></p>
+      <a class="btn btn-buy needs-wa" id="send" href="#contact">Order on WhatsApp</a>
+      <a class="btn btn-insta" id="sendIg" href="#contact">Order on Instagram</a>
+      <p class="small" id="igHint">For Instagram, your order is copied. Just paste it in the chat.</p>
+      <button type="button" class="link" id="empty">Empty bag</button>
+    </div>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script>
-    // Shop items. To add one: put the photo in images/naa-cheti-kala/ and add a line here.
-    // tags decide which filter buttons show the item.
-    const ITEMS = [
-      { name: 'Customised Birthday Hoop', img: 'birthday-embroidery-hoop.jpg', tags: ['Birthday', 'Embroidery'], desc: 'Name, age and theme hand-embroidered on a hoop. A birthday gift they will keep forever.' },
-      { name: 'Family Birthday Hoop', img: 'family-birthday-hoop.jpg', tags: ['Birthday', 'Embroidery'], desc: 'A hand-embroidered family with a fabric dress, pearl border, tassels and your own birthday message.' },
-      { name: 'Textured Art Canvases', img: 'texture-art-canvases.jpg', tags: ['Birthday', 'Festive'], desc: 'Raised texture art on canvas: hearts, clouds, butterflies, Ganesha and more, in your colours and with your message.' },
-      { name: 'Ganesha Texture Art Frame', img: 'ganesha-texture-frame.jpg', tags: ['Festive'], desc: 'Textured Ganesha artwork in a ready-to-hang frame. A thoughtful gift for house-warmings and pujas.' },
-      { name: 'Embroidered Portrait Hoop', img: 'embroidery-portraits.jpg', tags: ['Birthday', 'Embroidery'], desc: 'Your photo turned into a hand-stitched line portrait with florals. For couples, parents and families.' },
-      { name: 'Dad & Daughter Portrait Hoop', img: 'dad-daughter-portrait-hoops.jpg', tags: ['Birthday', 'Embroidery'], desc: 'Line-art hoops of dad and daughter moments with hand-stitched florals. A gift for Father\'s Day or his birthday.' },
-      { name: 'Calendar Keepsake Hoop', img: 'calendar-embroidery-hoop.jpg', tags: ['Birthday', 'Embroidery'], desc: 'Mark a birthday, anniversary or wedding date with names and a stitched calendar.' },
-      { name: 'Crochet Lotus Lamps', img: 'lotus-lamps.jpg', tags: ['Crochet', 'Festive'], desc: 'Glowing crochet lotus lamps for pooja rooms, festivals and gifting.' },
-      { name: 'Crochet Flower Lamp', img: 'crochet-flower-lamp.jpg', tags: ['Crochet'], desc: 'A warm crochet flower lamp with fairy lights. A cosy gift for any room.' },
-      { name: 'Crochet Lotus Ganapathi Setup', img: 'crochet-lotus-ganapathi.jpg', tags: ['Festive', 'Crochet'], desc: 'Handmade crochet lotus backdrop for Ganapathi and pooja setups.' },
-      { name: 'Evil-Eye Coasters', img: 'evil-eye-coasters.jpg', tags: ['Crochet'], desc: 'Set of crochet evil-eye coasters in blues. Colours can be customised.' },
-      { name: 'Crochet Sunflower', img: 'crochet-sunflower.jpg', tags: ['Crochet', 'Birthday'], desc: 'A forever-fresh crochet sunflower, single or as a bouquet.' },
-      { name: 'Diwali Pipe-Cleaner Décor', img: 'diwali-pipe-cleaner-art.jpg', tags: ['Festive'], desc: 'Diyas, torans, hangings and rangoli pieces made from pipe cleaners. Pre-book for your next festival or pooja.' }
-    ];
-
-    // Ordering: every Order button opens WhatsApp with the message pre-filled.
-    // The number is kept reversed so it never appears as plain text on the page or in its source
-    // (country code + number, written backwards). Set to '' to fall back to Instagram chat.
-    const WHATSAPP_NUMBER = '525770193919'.split('').reverse().join('');
-    const INSTAGRAM_CHAT = 'https://ig.me/m/naa_cheti_kala';
-    const WA_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1-1.6-1.5-3.5-1.5-5.4C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.5S21.8 26.1 16 26.1z"/></svg>';
-    const IG_SVG = document.querySelector('.ig-ico').outerHTML;
-    const ORDER_ICON = WHATSAPP_NUMBER ? WA_SVG : IG_SVG;
-
-    const esc = t => t.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const grid = document.getElementById('item-grid');
-    grid.innerHTML = ITEMS.map(it => `
-      <article class="item" data-tags="${it.tags.join(',')}">
-        <div class="item-img"><img src="/images/naa-cheti-kala/${it.img}" alt="${esc(it.name)}" loading="lazy"><span class="item-tag">${it.tags[0]}</span></div>
-        <div class="item-body">
-          <h3>${esc(it.name)}</h3>
-          <p>${esc(it.desc)}</p>
-          <span class="item-meta">Customisable · Price on request · Pre-book</span>
-          <a class="order-btn" href="#contact" data-order="Hi Naa Cheti Kala, I'd like to order: ${esc(it.name)}">${ORDER_ICON}Order</a>
-        </div>
-      </article>`).join('');
-
-    // Diwali collection. Photos in images/naa-cheti-kala/diwali/ (and two from the main shop).
-    const DIWALI = [
-      { name: 'Lotus Pearl Hangings', img: 'diwali/lotus-pearl-hangings.jpg', desc: 'Strings of pink lotuses with pearl beads for doors, mandirs and walls.' },
-      { name: 'Lotus Diya Stands', img: 'diwali/lotus-diya-stands.jpg', desc: 'A pair of tall lotus diya stands with a coiled base and little flowers.' },
-      { name: 'Glowing Lotus Wall Diyas', img: 'diwali/glowing-lotus-wall-diyas.jpg', desc: 'Wall-mounted lotus tealight holders with bead drops. Order a set for a whole wall.' },
-      { name: 'Lotus Diya & Ganesha Set', img: 'diwali/lotus-diya-ganesha-set.jpg', desc: 'A big lotus with Ganesha in the centre and matching lotus diyas.' },
-      { name: 'Lotus Diya Plate', img: 'diwali/lotus-diya-plate.jpg', desc: 'A pearl-edged lotus plate for diyas, pooja items or rangoli centres.' },
-      { name: 'Lotus Bowl with Hanging Bloom', img: 'diwali/lotus-bowl-with-bloom.jpg', desc: 'A lotus bowl with a bloom on a stem above it. A statement piece for the pooja room.' },
-      { name: 'Shubh-Labh Hangings', img: 'diwali/shubh-labh-hangings.jpg', desc: 'A pair of Shubh and Labh flower hangings for the entrance.' },
-      { name: 'Lotus Dreamcatcher Toran', img: 'diwali/lotus-dreamcatcher-toran.jpg', desc: 'A ring toran with lotus motifs, roses and pearl strings.' },
-      { name: 'Lotus Branch Wall Hanging', img: 'diwali/lotus-branch-hanging.jpg', desc: 'Lotuses with tassels hanging from a branch. Light and pretty for any wall.' },
-      { name: 'Crochet Lotus Lamps', img: 'lotus-lamps.jpg', desc: 'Glowing crochet lotus lamps by Dhana, for the mandir and for gifting.' },
-      { name: 'Diwali Pipe-Cleaner Décor', img: 'diwali-pipe-cleaner-art.jpg', desc: 'Dhana\'s pipe-cleaner collection: diyas, peacock diya, Ganesha, torans and wall signs.' }
-    ];
-    document.getElementById('diwali-grid').innerHTML = DIWALI.map(it => `
-      <article class="item">
-        <div class="item-img"><img src="/images/naa-cheti-kala/${it.img}" alt="${esc(it.name)}" loading="lazy"><span class="item-tag">Diwali</span></div>
-        <div class="item-body">
-          <h3>${esc(it.name)}</h3>
-          <p>${esc(it.desc)}</p>
-          <span class="item-meta">Handmade to order · Price on request</span>
-          <div class="item-actions">
-            <a class="order-btn wa" href="#contact" data-order="Hi Naa Cheti Kala, I'd like to order for Diwali: ${esc(it.name)}">${WA_SVG}Order</a>
-            <a class="ig-mini" href="${INSTAGRAM_CHAT}" target="_blank" rel="noopener" aria-label="Ask about ${esc(it.name)} on Instagram" data-ig="Hi Naa Cheti Kala, I'd like to order for Diwali: ${esc(it.name)}">${IG_SVG}</a>
-          </div>
-        </div>
-      </article>`).join('');
-
-    // Diwali timing (India time): order by 1 Nov; hide the whole Diwali promotion after 9 Nov.
-    const ORDER_BY = new Date('2026-11-01T23:59:59+05:30');
-    const DIWALI_ENDS = new Date('2026-11-09T23:59:59+05:30');
-    const now = new Date();
-    const diwaliOn = now <= DIWALI_ENDS;
-    if (!diwaliOn) {
-      document.querySelectorAll('.diwali-only').forEach(el => el.remove());
-    } else {
-      const cd = document.getElementById('diwali-countdown');
-      const days = Math.ceil((ORDER_BY - now) / 86400000);
-      cd.textContent = now > ORDER_BY ? 'Pre-orders closed · message us to check availability'
-        : days <= 1 ? '⏳ Last day to order!' : `⏳ ${days} days left · order by 1 November`;
-    }
-
-    const filterBar = document.querySelector('.filters');
-    const tags = ['All', ...new Set(ITEMS.flatMap(it => it.tags))];
-    filterBar.innerHTML = tags.map((t, i) => `<button type="button" class="${i ? '' : 'active'}">${t}</button>`).join('');
-    filterBar.addEventListener('click', e => {
-      const btn = e.target.closest('button');
-      if (!btn) return;
-      filterBar.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
-      grid.querySelectorAll('.item').forEach(card => {
-        card.hidden = btn.textContent !== 'All' && !card.dataset.tags.split(',').includes(btn.textContent);
-      });
-    });
-
-    const toast = document.getElementById('toast');
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(showToast.t);
-      showToast.t = setTimeout(() => toast.classList.remove('show'), 4000);
-    }
-
-    document.querySelectorAll('[data-order]').forEach(el => {
-      el.href = WHATSAPP_NUMBER
-        ? 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(el.dataset.order)
-        : INSTAGRAM_CHAT;
-      el.target = '_blank';
-      el.rel = 'noopener';
-    });
-    if (WHATSAPP_NUMBER) {
-      const float = document.querySelector('.chat-float');
-      float.classList.add('wa');
-      float.innerHTML = WA_SVG;
-      document.querySelectorAll('.chat-label').forEach(l => { l.textContent = 'Chat on WhatsApp'; l.previousElementSibling.outerHTML = WA_SVG; });
-    } else {
-      // Instagram chat links can't pre-fill text, so copy the message for the customer to paste.
-      document.addEventListener('click', e => {
-        const el = e.target.closest('[data-order]');
-        if (!el || !navigator.clipboard) return;
-        navigator.clipboard.writeText(el.dataset.order)
-          .then(() => showToast('Message copied. Paste it in the Instagram chat to order.'))
-          .catch(() => {});
-      });
-    }
-
-    // Instagram chat links can't pre-fill text, so copy the message for the customer to paste.
-    document.addEventListener('click', e => {
-      const el = e.target.closest('[data-ig]');
-      if (!el || !navigator.clipboard) return;
-      navigator.clipboard.writeText(el.dataset.ig)
-        .then(() => showToast('Message copied. Paste it in the Instagram chat.'))
-        .catch(() => {});
-    });
-
-    // Photo popup: tap any item photo to see it larger; arrows move within the same section.
-    const lb = document.createElement('div');
-    lb.className = 'lightbox';
-    lb.setAttribute('role', 'dialog');
-    lb.setAttribute('aria-modal', 'true');
-    lb.setAttribute('aria-label', 'Photo viewer');
-    lb.innerHTML = '<button class="lb-close" aria-label="Close">✕</button><button class="lb-prev" aria-label="Previous photo">‹</button><button class="lb-next" aria-label="Next photo">›</button><figure><img alt=""><figcaption></figcaption></figure>';
-    document.body.appendChild(lb);
-    const lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption');
-    let lbSet = [], lbIdx = 0;
-    function lbShow(i) {
-      lbIdx = (i + lbSet.length) % lbSet.length;
-      lbImg.src = lbSet[lbIdx].src;
-      lbImg.alt = lbCap.textContent = lbSet[lbIdx].alt;
-    }
-    function lbClose() { lb.classList.remove('open'); document.body.style.overflow = ''; }
-    document.addEventListener('click', e => {
-      const img = e.target.closest('.item-img img');
-      if (!img) return;
-      lbSet = [...img.closest('.items').querySelectorAll('.item:not([hidden]) .item-img img')];
-      lbShow(lbSet.indexOf(img));
-      lb.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    });
-    lb.addEventListener('click', e => {
-      if (e.target.closest('.lb-prev')) lbShow(lbIdx - 1);
-      else if (e.target.closest('.lb-next')) lbShow(lbIdx + 1);
-      else if (e.target === lb || e.target.closest('.lb-close')) lbClose();
-    });
-    document.addEventListener('keydown', e => {
-      if (!lb.classList.contains('open')) return;
-      if (e.key === 'Escape') lbClose();
-      if (e.key === 'ArrowLeft') lbShow(lbIdx - 1);
-      if (e.key === 'ArrowRight') lbShow(lbIdx + 1);
-    });
-
-    // Crackers when the page opens, during the Diwali season only (skipped for reduced-motion users).
-    // Glowing rockets with sputtering tails burst into peonies, chrysanthemums, crackling gold willows and rings,
-    // while clay diyas flicker along the bottom. Sparks draw on a canvas that fades a little each frame (trails);
-    // diyas and burst flashes draw on a second canvas that is cleared every frame.
-    if (diwaliOn && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const mk = id => { const c = document.createElement('canvas'); c.id = id; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c); return c; };
-      const cv = mk('crackers'), top = mk('diyas');
-      // a night-sky veil behind the sparks (the canvas's own background) so the glow reads on the light page
-      cv.style.background = 'radial-gradient(ellipse at 50% 30%, rgba(30, 14, 40, .72), rgba(8, 4, 12, .86))';
-      cv.style.opacity = 0;
-      requestAnimationFrame(() => { cv.style.opacity = 1; });
-      const ctx = cv.getContext('2d'), tx = top.getContext('2d');
-      const dpr = Math.min(devicePixelRatio || 1, 2);
-      let W, H;
-      const fit = () => {
-        W = innerWidth; H = innerHeight;
-        [[cv, ctx], [top, tx]].forEach(([c, x]) => { c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); });
-      };
-      fit();
-      addEventListener('resize', fit);
-      const colours = ['#ff6b00', '#ff2d55', '#d946ef', '#3b82f6', '#22c55e', '#fbbf24', '#ef4444', '#06b6d4'];
-      const GOLD = '#ffc35a', WHITE = '#fff2d0';
-      // one soft glow sprite per colour, drawn additively
-      const sprite = {};
-      colours.concat(GOLD, WHITE).forEach(c => {
-        const s = document.createElement('canvas'); s.width = s.height = 32;
-        const g = s.getContext('2d'), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
-        gr.addColorStop(0, '#fff'); gr.addColorStop(0.2, c); gr.addColorStop(0.5, c + '55'); gr.addColorStop(1, c + '00');
-        g.fillStyle = gr; g.fillRect(0, 0, 32, 32);
-        sprite[c] = s;
-      });
-      const pick = a => a[Math.floor(Math.random() * a.length)];
-      const rockets = [], sparks = [], flashes = [];
-      const launch = () => rockets.push({ x: W * (0.12 + Math.random() * 0.76), y: H + 10, vx: (Math.random() - 0.5) * 0.6, vy: -(H / 62 + Math.random() * 3), top: H * (0.12 + Math.random() * 0.3), c: pick(colours) });
-      const spark = (x, y, vx, vy, life, c, o) => sparks.push(Object.assign({ x, y, px: x, py: y, vx, vy, life, max: life, c, g: 0.05, drag: 0.975, w: 2 }, o));
-      const burst = r => {
-        const type = pick(['peony', 'peony', 'chrys', 'willow', 'ring']);
-        flashes.push({ x: r.x, y: r.y, life: 12, c: type === 'willow' ? GOLD : r.c });
-        if (type === 'ring') {
-          const c2 = pick(colours), tilt = Math.random() * Math.PI;
-          for (let i = 0; i < 56; i++) {
-            const a = (Math.PI * 2 * i) / 56, ex = Math.cos(a) * 4.2, ey = Math.sin(a) * 4.2 * 0.55; // tilted ring, seen in perspective
-            spark(r.x, r.y, ex * Math.cos(tilt) - ey * Math.sin(tilt), ex * Math.sin(tilt) + ey * Math.cos(tilt), 60 + Math.random() * 10, r.c);
-            if (i % 2) spark(r.x, r.y, Math.cos(a) * 1.8, Math.sin(a) * 1.8, 55, c2, { w: 1.6 });
-          }
-          return;
-        }
-        const willow = type === 'willow', n = willow ? 70 : 80 + Math.floor(Math.random() * 30);
-        for (let i = 0; i < n; i++) {
-          const a = Math.random() * Math.PI * 2, sp = (willow ? 1.6 : 2) + Math.pow(Math.random(), 0.6) * (willow ? 3 : 4);
-          if (willow) spark(r.x, r.y, Math.cos(a) * sp, Math.sin(a) * sp, 100 + Math.random() * 40, GOLD, { g: 0.06, drag: 0.958, crackle: true, w: 1.8 });
-          else spark(r.x, r.y, Math.cos(a) * sp, Math.sin(a) * sp, 55 + Math.random() * 30, Math.random() < 0.8 ? r.c : GOLD, { tail: type === 'chrys' });
-        }
-      };
-      // clay diyas along the bottom edge
-      const nd = W < 600 ? 3 : 5;
-      const diyas = Array.from({ length: nd }, (_, i) => ({ x: W * (i + 0.5) / nd + (Math.random() - 0.5) * 20, ph: Math.random() * 10 }));
-      const drawDiya = (d, t, a) => {
-        const s = W < 600 ? 0.8 : 1;
-        tx.save(); tx.translate(d.x, H - 14); tx.scale(s, s); tx.globalAlpha = a;
-        const fl = 1 + 0.16 * Math.sin(t * 11 + d.ph) + 0.09 * Math.sin(t * 27 + d.ph * 3) + (Math.random() - 0.5) * 0.08;
-        const sway = Math.sin(t * 5 + d.ph) * 2 + Math.sin(t * 13 + d.ph) * 0.8;
-        tx.globalCompositeOperation = 'lighter';
-        const glow = tx.createRadialGradient(26, -26, 0, 26, -26, 70 * fl);
-        glow.addColorStop(0, 'rgba(255, 180, 70, .45)'); glow.addColorStop(1, 'rgba(255, 140, 40, 0)');
-        tx.fillStyle = glow; tx.beginPath(); tx.arc(26, -26, 70 * fl, 0, Math.PI * 2); tx.fill();
-        tx.globalCompositeOperation = 'source-over';
-        // terracotta bowl with a gold rim and dots
-        const bowl = tx.createLinearGradient(0, -18, 0, 4);
-        bowl.addColorStop(0, '#c2602d'); bowl.addColorStop(0.6, '#8f3b17'); bowl.addColorStop(1, '#5e230c');
-        tx.fillStyle = bowl;
-        tx.beginPath(); tx.moveTo(-30, -14); tx.quadraticCurveTo(-26, 4, 0, 4); tx.quadraticCurveTo(26, 4, 34, -16); tx.quadraticCurveTo(10, -10, -30, -14); tx.fill();
-        tx.strokeStyle = '#f2c46d'; tx.lineWidth = 1.6; tx.beginPath(); tx.moveTo(-30, -14); tx.quadraticCurveTo(10, -10, 34, -16); tx.stroke();
-        tx.fillStyle = '#f2c46d';
-        for (let j = -2; j <= 2; j++) { tx.beginPath(); tx.arc(j * 8, -5 + Math.abs(j) * 0.6, 1.4, 0, Math.PI * 2); tx.fill(); }
-        // flickering flame at the spout
-        const fx = 26, fy = -16, fh = 24 * fl;
-        const fg = tx.createRadialGradient(fx + sway * 0.3, fy - fh * 0.3, 1, fx + sway * 0.3, fy - fh * 0.35, fh * 0.6);
-        fg.addColorStop(0, '#fffbe6'); fg.addColorStop(0.35, '#ffe07a'); fg.addColorStop(0.7, '#ff9a2e'); fg.addColorStop(1, 'rgba(255, 90, 20, 0)');
-        tx.fillStyle = fg;
-        tx.beginPath(); tx.moveTo(fx - 5, fy);
-        tx.quadraticCurveTo(fx - 7, fy - fh * 0.45, fx + sway, fy - fh);
-        tx.quadraticCurveTo(fx + 7, fy - fh * 0.45, fx + 5, fy);
-        tx.quadraticCurveTo(fx, fy + 3, fx - 5, fy); tx.fill();
-        tx.restore();
-      };
-      const RUN = 5000, t0 = performance.now(); // about 5 seconds
-      let last = t0;
-      (function tick(now) {
-        now = now || performance.now();
-        const t = now - t0, k = Math.min(3, Math.max(0, now - last) / 16.7); last = now;
-        if (t < 150 && !rockets.length && !sparks.length) { launch(); launch(); }
-        else if (t < RUN - 1500 && Math.random() < 0.045 * k) launch();
-        // trails: fade what is already there, then add light on top
-        ctx.globalCompositeOperation = 'destination-out';
-        ctx.fillStyle = 'rgba(0,0,0,' + Math.min(0.5, 0.2 * k) + ')';
-        ctx.fillRect(0, 0, W, H);
-        ctx.globalCompositeOperation = 'lighter';
-        ctx.lineCap = 'round';
-        for (let i = rockets.length - 1; i >= 0; i--) {
-          const r = rockets[i];
-          r.x += r.vx * k; r.y += r.vy * k; r.vy *= Math.pow(0.992, k);
-          ctx.drawImage(sprite[GOLD], r.x - 9, r.y - 9, 18, 18);
-          for (let e = 0; e < 2; e++) spark(r.x, r.y + 4, (Math.random() - 0.5) * 0.8, 0.6 + Math.random(), 18 + Math.random() * 14, GOLD, { w: 1.2, g: 0.04 });
-          if (r.y <= r.top || r.vy > -2.5) { burst(r); rockets.splice(i, 1); }
-        }
-        for (let i = sparks.length - 1; i >= 0; i--) {
-          const p = sparks[i];
-          p.px = p.x; p.py = p.y;
-          p.vx *= Math.pow(p.drag, k); p.vy = p.vy * Math.pow(p.drag, k) + p.g * k;
-          p.x += p.vx * k; p.y += p.vy * k; p.life -= k;
-          let a = Math.max(0, p.life / p.max);
-          if (p.crackle && p.life < 30) {
-            a = Math.random() < 0.5 ? 1 : 0.1;
-            if (Math.random() < 0.03 * k) spark(p.x, p.y, (Math.random() - 0.5) * 2, (Math.random() - 0.5) * 2, 10, WHITE, { w: 1, g: 0 });
-          }
-          if (p.tail && Math.random() < 0.3 * k) spark(p.x, p.y, 0, 0.3, 14, GOLD, { w: 1, g: 0.02 });
-          ctx.globalAlpha = a;
-          ctx.strokeStyle = p.c; ctx.lineWidth = p.w;
-          ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); ctx.stroke();
-          const sz = 5 + p.w * 3 * a;
-          ctx.drawImage(sprite[p.c], p.x - sz / 2, p.y - sz / 2, sz, sz);
-          if (p.life <= 0) sparks.splice(i, 1);
-        }
-        ctx.globalAlpha = 1;
-        ctx.globalCompositeOperation = 'source-over';
-        // burst flashes and diyas, redrawn fresh each frame
-        tx.clearRect(0, 0, W, H);
-        tx.globalCompositeOperation = 'lighter';
-        for (let i = flashes.length - 1; i >= 0; i--) {
-          const f = flashes[i], a = Math.max(0, f.life / 12), rad = 90 * (1.4 - a);
-          const g = tx.createRadialGradient(f.x, f.y, 0, f.x, f.y, rad);
-          g.addColorStop(0, 'rgba(255, 255, 240, ' + 0.8 * a + ')'); g.addColorStop(0.3, f.c + Math.round(0x66 * a).toString(16).padStart(2, '0')); g.addColorStop(1, f.c + '00');
-          tx.fillStyle = g; tx.beginPath(); tx.arc(f.x, f.y, rad, 0, Math.PI * 2); tx.fill();
-          f.life -= k;
-          if (f.life <= 0) flashes.splice(i, 1);
-        }
-        tx.globalCompositeOperation = 'source-over';
-        diyas.forEach(d => drawDiya(d, t / 1000, Math.min(1, t / 600)));
-        if ((t < RUN || sparks.length) && t < RUN + 3000) requestAnimationFrame(tick);
-        else end();
-      })();
-      function end() { cv.style.opacity = top.style.opacity = 0; setTimeout(() => { cv.remove(); top.remove(); }, 900); }
-      setTimeout(end, RUN + 3500); // in case frames stall (background tab), never leave the veil up
-    }
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <script src="/naa-cheti-kala/shop.js"></script>
+  <script src="/naa-cheti-kala/hoop.js"></script>
 </body>
 </html>
