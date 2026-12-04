@@ -21,7 +21,8 @@ const MIME = {
 
 http.createServer((req, res) => {
   const { pathname } = new URL(req.url, 'http://x');
-  if (pathname.startsWith('/api/nck')) return handle(req, res);
+  const api = /^\/api\/(nck|sai)\b/.exec(pathname);
+  if (api) return handle(req, res, api[1]);
   const p = path.normalize(path.join(ROOT, decodeURIComponent(pathname)));
   const file = [p, p + '.html', path.join(p, 'index.html')].find(f => f.startsWith(ROOT + path.sep) && fs.existsSync(f) && fs.statSync(f).isFile());
   if (!file) { res.writeHead(404); return res.end('Not found'); }

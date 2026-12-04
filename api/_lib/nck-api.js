@@ -1,8 +1,10 @@
 // Naa Cheti Kala — shop and admin API (used by api/nck.js on Vercel and dev/server.js locally).
 // Everything is stored in Postgres: products, photos, orders, expenses, contact details and the admin password.
 // Table names start with nck_, so this can share a database with another site.
+// Sai Clicks (sai-api.js) uses the same login and photo code through /api/sai, with its own password and cookie.
 const crypto = require('crypto');
 const SEED = require('../../naa-cheti-kala/products.json');
+const sai = require('./sai-api');
 
 let sql = null;
 const connect = client => { sql = client; };
@@ -63,29 +65,30 @@ async function getProducts() { return (await sql`SELECT * FROM nck_products ORDE
 // ---------- auth (stateless signed cookie, works on serverless) ----------
 const hashPassword = (pw, salt = crypto.randomBytes(16).toString('hex')) => ({ salt, hash: crypto.scryptSync(pw, salt, 64).toString('hex') });
 // The first password comes from NCK_ADMIN_PASSWORD. There is no built-in one, because this code is public.
-async function getAuth() {
-  const saved = await kvGet('auth');
+async function getAuth(site) {
+  const key = site === 'nck' ? 'auth' : site + '-auth';
+  const saved = await kvGet(key);
   if (saved) return saved;
   const first = process.env.NCK_ADMIN_PASSWORD || '';
   if (first.length < 8) throw Object.assign(new Error('Set NCK_ADMIN_PASSWORD (8 or more characters) in Vercel first'), { status: 503 });
   const a = { ...hashPassword(first), secret: crypto.randomBytes(32).toString('hex') };
-  await sql`INSERT INTO nck_kv (key, value) VALUES ('auth', ${JSON.stringify(a)}::jsonb) ON CONFLICT (key) DO NOTHING`;
-  return kvGet('auth');
+  await sql`INSERT INTO nck_kv (key, value) VALUES (${key}, ${JSON.stringify(a)}::jsonb) ON CONFLICT (key) DO NOTHING`;
+  return kvGet(key);
 }
 const sign = (data, a) => crypto.createHmac('sha256', a.secret + a.salt).update(data).digest('hex'); // password change ⇒ old sessions invalid
-async function checkPassword(pw) {
-  const a = await getAuth();
+async function checkPassword(pw, site) {
+  const a = await getAuth(site);
   return crypto.timingSafeEqual(crypto.scryptSync(String(pw || ''), a.salt, 64), Buffer.from(a.hash, 'hex'));
 }
-async function renewSession(req, res) {
+async function renewSession(req, res, site) {
   const exp = String(Date.now() + SESSION_MS);
-  const token = `${exp}.${sign(exp, await getAuth())}`;
-  res.setHeader('Set-Cookie', `nck_admin=${token}; HttpOnly; SameSite=Strict; Path=/api/nck; Max-Age=${SESSION_MS / 1000}${isHttps(req) ? '; Secure' : ''}`);
+  const token = `${exp}.${sign(exp, await getAuth(site))}`;
+  res.setHeader('Set-Cookie', `${site}_admin=${token}; HttpOnly; SameSite=Strict; Path=/api/${site}; Max-Age=${SESSION_MS / 1000}${isHttps(req) ? '; Secure' : ''}`);
 }
-async function isAuthed(req) {
-  const m = /(?:^|;\s*)nck_admin=(\d+)\.([a-f0-9]{64})/.exec(req.headers.cookie || '');
+async function isAuthed(req, site) {
+  const m = new RegExp(`(?:^|;\\s*)${site}_admin=(\\d+)\\.([a-f0-9]{64})`).exec(req.headers.cookie || '');
   if (!m || +m[1] < Date.now()) return false;
-  const a = await getAuth();
+  const a = await getAuth(site);
   const good = sign(m[1], a);
   return crypto.timingSafeEqual(Buffer.from(good), Buffer.from(m[2]));
 }
@@ -106,15 +109,15 @@ async function readBody(req, limit = 4 * 1024 * 1024) {
   return JSON.parse(Buffer.concat(chunks).toString() || '{}');
 }
 const clean = (v, max = 600) => String(v ?? '').trim().slice(0, max);
-async function saveImage(dataUrl) {
+async function saveImage(dataUrl, site = 'nck') {
   const m = /^data:(image\/(?:png|jpe?g|webp|gif));base64,([A-Za-z0-9+/=]+)$/.exec(dataUrl || '');
   if (!m) return null;
   const id = Date.now().toString(36) + crypto.randomBytes(5).toString('hex');
   await sql`INSERT INTO nck_images (id, mime, b64) VALUES (${id}, ${m[1]}, ${m[2]})`;
-  return `/api/nck/img/${id}`;
+  return `/api/${site}/img/${id}`;
 }
 async function removeImage(url) {
-  const m = /^\/api\/nck\/img\/([\w-]+)$/.exec(url || '');
+  const m = /^\/api\/(?:nck|sai)\/img\/([\w-]+)$/.exec(url || '');
   if (m) await sql`DELETE FROM nck_images WHERE id = ${m[1]}`;
 }
 // units used for product prices ("₹650", "₹900 / set") and order quantities ("2 set")
@@ -313,15 +316,18 @@ async function expenseStats(today) {
 }
 
 // ---------- routes ----------
-async function handle(req, res) {
+async function handle(req, res, site = 'nck') {
   try {
     if (!sql) throw Object.assign(new Error('The shop database is not connected yet'), { status: 503 });
     await init();
-    // Vercel rewrites /api/nck/… to /api/nck?path=…; the local server passes the real path
+    const kit = { sql, kvGet, kvSet, readBody, clean, saveImage, removeImage };
+    if (site === 'sai') await sai.init(kit);
+    // Vercel rewrites /api/nck/… to /api/nck?path=… (and /api/sai the same way); the local server passes the real path
     const url = new URL(req.url, 'http://x');
-    const path = '/api/' + (url.pathname.replace(/^\/api\/nck(\.js)?\/?/, '') || url.searchParams.get('path') || '');
+    const path = '/api/' + (url.pathname.replace(/^\/api\/(nck|sai)(\.js)?\/?/, '') || url.searchParams.get('path') || '');
     const route = `${req.method} ${path}`;
 
+    if (route === 'GET /api/site' && site === 'sai') return send(res, 200, await sai.photos(kit));
     if (route === 'GET /api/site') {
       const [settings, products] = await Promise.all([getSettings(), getProducts()]);
       return send(res, 200, { settings: publicSettings(settings), products: products.filter(p => !p.hidden) });
@@ -336,24 +342,37 @@ async function handle(req, res) {
 
     if (route === 'POST /api/login') {
       const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').split(',')[0].trim();
-      const key = 'login:' + ip;
+      const key = (site === 'nck' ? '' : site + '-') + 'login:' + ip;
       const a = (await kvGet(key)) || { n: 0, t: 0 };
       if (a.n >= 5 && Date.now() - a.t < 5 * 60 * 1000) return send(res, 429, { error: 'Too many attempts. Try again in 5 minutes.' });
       const body = await readBody(req);
-      if (!(await checkPassword(body.password))) {
+      if (!(await checkPassword(body.password, site))) {
         await kvSet(key, { n: (Date.now() - a.t < 5 * 60 * 1000 ? a.n : 0) + 1, t: Date.now() });
         return send(res, 401, { error: 'Wrong password' });
       }
       await sql`DELETE FROM nck_kv WHERE key = ${key}`;
-      await renewSession(req, res);
+      await renewSession(req, res, site);
       return send(res, 200, { ok: true });
     }
-    if (route === 'POST /api/logout') return send(res, 200, { ok: true }, { 'Set-Cookie': 'nck_admin=; HttpOnly; SameSite=Strict; Path=/api/nck; Max-Age=0' });
-    if (route === 'GET /api/me') { const authed = await isAuthed(req); if (authed) await renewSession(req, res); return send(res, 200, { authed }); }
+    if (route === 'POST /api/logout') return send(res, 200, { ok: true }, { 'Set-Cookie': `${site}_admin=; HttpOnly; SameSite=Strict; Path=/api/${site}; Max-Age=0` });
+    if (route === 'GET /api/me') { const authed = await isAuthed(req, site); if (authed) await renewSession(req, res, site); return send(res, 200, { authed }); }
 
     // ----- admin only -----
-    if (!(await isAuthed(req))) return send(res, 401, { error: 'Not logged in' });
-    await renewSession(req, res);
+    if (!(await isAuthed(req, site))) return send(res, 401, { error: 'Not logged in' });
+    await renewSession(req, res, site);
+
+    if (route === 'PUT /api/password') {
+      const body = await readBody(req);
+      if (!(await checkPassword(body.current, site))) return send(res, 401, { error: 'Current password is wrong' });
+      if (String(body.next || '').length < 8) return send(res, 400, { error: 'New password must be at least 8 characters' });
+      const a = await getAuth(site);
+      await kvSet(site === 'nck' ? 'auth' : site + '-auth', { ...hashPassword(String(body.next)), secret: a.secret });
+      return send(res, 200, { ok: true });
+    }
+    if (site === 'sai') {
+      const r = await sai.admin(kit, req, path);
+      return r ? send(res, r.error ? 400 : 200, r) : send(res, 404, { error: 'Not found' });
+    }
 
     if (route === 'GET /api/admin-data') {
       const [settings, products] = await Promise.all([getSettings(), getProducts()]);
@@ -509,14 +528,6 @@ async function handle(req, res) {
       }
     }
 
-    if (route === 'PUT /api/password') {
-      const body = await readBody(req);
-      if (!(await checkPassword(body.current))) return send(res, 401, { error: 'Current password is wrong' });
-      if (String(body.next || '').length < 8) return send(res, 400, { error: 'New password must be at least 8 characters' });
-      const a = await getAuth();
-      await kvSet('auth', { ...hashPassword(String(body.next)), secret: a.secret });
-      return send(res, 200, { ok: true });
-    }
     return send(res, 404, { error: 'Unknown API route' });
   } catch (e) {
     console.error(e);

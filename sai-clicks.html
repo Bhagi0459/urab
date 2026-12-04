@@ -24,6 +24,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="/images/sai-clicks/logo-gold.webp">
+  <script>
+    // Photos come from the admin (/sai-clicks/admin). The ones in this page show until they load, or if the database is down.
+    window.saiPhotos = fetch('/api/sai/site').then(r => (r.ok ? r.json() : null)).catch(() => null);
+  </script>
 
   <script type="application/ld+json">
   {
@@ -129,11 +133,12 @@
     .masonry { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     @media (max-width: 860px) { .masonry { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
     .shot { margin: 0; position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; cursor: zoom-in; border: 1px solid var(--line); }
-    /* landscape shots span two columns; on desktop the row height comes from the portrait tile beside them */
-    #work { grid-auto-flow: dense; }
-    .shot.wide { grid-column: span 2; aspect-ratio: auto; }
+    /* landscape shots span two columns and are as tall as a portrait tile */
+    .masonry { grid-auto-flow: dense; }
+    #portfolio .container, #beyond .container { container-type: inline-size; }
+    .shot.wide { grid-column: span 2; aspect-ratio: auto; height: calc((100cqw - 32px) * 4 / 9); }
     .shot.wide img { position: absolute; inset: 0; }
-    @media (max-width: 860px) { .shot.wide { aspect-ratio: 3 / 2; } }
+    @media (max-width: 860px) { .shot.wide { aspect-ratio: 3 / 2; height: auto; } }
     .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s, filter .6s; }
     .shot:hover img { transform: scale(1.04); filter: brightness(1.08); }
     .shot::after { content: ""; position: absolute; inset: 0; border-radius: 14px; box-shadow: inset 0 0 0 0 var(--gold); transition: box-shadow .3s; }
@@ -152,7 +157,7 @@
     .idea small { display: block; font-size: .7rem; color: #cbbfa9; margin-top: 2px; }
     .idea small a { color: var(--gold-light); }
     .soon-tile { display: grid; place-items: center; text-align: center; text-decoration: none; cursor: pointer; padding: 20px; background: radial-gradient(circle at 50% 35%, rgba(212,165,79,.18), transparent 65%), var(--card); border-style: dashed !important; border-color: rgba(212,165,79,.5) !important; }
-    @media (min-width: 861px) { .soon-tile { grid-column: 1 / -1; aspect-ratio: auto; min-height: 170px; } } /* full-width strip under the 3x3 grid */
+    @media (min-width: 861px) { .soon-tile { grid-column: var(--soon, 1 / -1); aspect-ratio: auto; min-height: 170px; } } /* fills the rest of the last row, or a full-width strip */
     .soon-tile span { display: grid; gap: 8px; color: var(--muted); font-size: .9rem; }
     .soon-tile b { font-family: "Cormorant Garamond", serif; font-size: 1.6rem; color: var(--ink); line-height: 1.15; }
     .soon-tile em { font-style: normal; color: var(--gold-light); font-weight: 600; }
@@ -621,12 +626,19 @@
     lb.setAttribute('aria-label', 'Photo viewer');
     lb.innerHTML = '<button class="lb-close" aria-label="Close">✕</button><button class="lb-prev" aria-label="Previous photo">‹</button><button class="lb-next" aria-label="Next photo">›</button><img alt="">';
     document.body.appendChild(lb);
-    const shots = [...document.querySelectorAll('#gallery img, #work img')];
+    let shots = [];
     const lbImg = lb.querySelector('img');
     let idx = 0;
     const show = i => { idx = (i + shots.length) % shots.length; lbImg.src = shots[idx].src; lbImg.alt = shots[idx].alt; };
     const close = () => { lb.classList.remove('open'); document.body.style.overflow = ''; };
-    shots.forEach((img, i) => img.closest('.shot').addEventListener('click', () => { show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }));
+    document.addEventListener('click', e => {
+      const shot = e.target.closest('figure.shot');
+      if (!shot) return;
+      shots = [...document.querySelectorAll('figure.shot img')];
+      show(shots.indexOf(shot.querySelector('img')));
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
     lb.addEventListener('click', e => {
       if (e.target.closest('.lb-prev')) show(idx - 1);
       else if (e.target.closest('.lb-next')) show(idx + 1);
@@ -637,6 +649,40 @@
       if (e.key === 'Escape') close();
       if (e.key === 'ArrowLeft') show(idx - 1);
       if (e.key === 'ArrowRight') show(idx + 1);
+    });
+
+    // Show the photos saved in the admin
+    saiPhotos.then(photos => {
+      if (!photos) return;
+      const of = section => photos.filter(p => p.section === section);
+      document.querySelectorAll('.hero-slides div').forEach((el, i) => { const p = of('hero')[i]; if (p) el.style.backgroundImage = `url("${p.image}")`; });
+      const set = (img, p) => {
+        if (!p || img.getAttribute('src') === p.image) return;
+        img.removeAttribute('style');
+        img.src = p.image;
+        img.alt = p.alt || 'Photo by Sai Clicks';
+      };
+      document.querySelectorAll('.service-img img').forEach((img, i) => set(img, of('service')[i]));
+      set(document.querySelector('.tie-img img:nth-of-type(2)'), of('combo')[0]);
+      const fill = (grid, list) => {
+        const have = new Map([...grid.querySelectorAll('figure')].map(f => [f.querySelector('img').getAttribute('src'), f]));
+        const figures = list.map(p => {
+          const f = have.get(p.image) || document.createElement('figure');       // photos already on the page are kept, not reloaded
+          if (!f.firstChild) f.append(Object.assign(new Image(p.width, p.height), { loading: 'lazy', src: p.image }), document.createElement('figcaption'));
+          f.className = p.width > p.height * 1.1 ? 'shot wide' : 'shot';
+          f.querySelector('img').alt = p.alt || 'Photo by Sai Clicks';
+          f.querySelector('figcaption').textContent = p.caption;
+          f.querySelector('figcaption').hidden = !p.caption;
+          return f;
+        });
+        have.forEach(f => f.remove());
+        grid.prepend(...figures);
+        const used = list.reduce((n, p) => n + (p.width > p.height * 1.1 ? 2 : 1), 0) % 3;
+        grid.style.setProperty('--soon', used ? `span ${3 - used}` : '1 / -1');
+      };
+      fill(document.getElementById('gallery'), of('portfolio'));
+      fill(document.getElementById('work'), of('work'));
+      document.getElementById('beyond').hidden = !of('work').length;
     });
   </script>
 </body>
