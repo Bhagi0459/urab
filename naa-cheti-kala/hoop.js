@@ -147,5 +147,5 @@
     wait = setTimeout(() => { run++; base(); flower.forEach(stitch); sewName(); }, 350);
   });
   base();
-  sew(flower, 3800, sewName);
+  Promise.resolve(window.nckIntro).then(() => sew(flower, 3800, sewName));   // once the opening cloth parts
 })();

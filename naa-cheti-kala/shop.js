@@ -187,6 +187,7 @@
     $('#announce').textContent = settings.announcement || '';
     $('#announce').hidden = !settings.announcement;
     if (settings.email) { $('#mail').textContent = settings.email; $('#mail').href = `mailto:${settings.email}?subject=Naa%20Cheti%20Kala%20order`; }
+    await window.nckIntro;
     if (settings.crackers && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.body.append(Object.assign(document.createElement('script'), { src: '/naa-cheti-kala/crackers.js' }));
     }
